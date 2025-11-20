@@ -1,0 +1,414 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ course.title }} - EduLearn Pro{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Course Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="course-header-card card border-0 shadow-lg overflow-hidden">
+                <div class="row g-0">
+                    <div class="col-md-8">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="course-thumbnail me-3">
+                                    {% if course.thumbnail_url %}
+                                        <img src="{{ course.thumbnail_url }}" alt="Course Thumbnail" class="rounded" style="width: 120px; height: 80px; object-fit: cover;">
+                                    {% else %}
+                                        <div class="bg-gradient-primary rounded d-flex align-items-center justify-content-center" style="width: 120px; height: 80px;">
+                                            <i class="fas fa-graduation-cap fa-2x text-white"></i>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h1 class="display-6 fw-bold mb-2">{{ course.title }}</h1>
+                                    <div class="course-meta d-flex flex-wrap gap-3 mb-3">
+                                        <div class="d-flex align-items-center">
+                                            <div class="instructor-avatar me-2">
+                                                {% if course.instructor.profile_image %}
+                                                    <img src="{{ course.instructor.profile_image.url }}" 
+                                                         alt="Instructor" class="rounded-circle" width="32" height="32" style="object-fit: cover;">
+                                                {% else %}
+                                                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" 
+                                                         style="width: 32px; height: 32px; font-size: 0.875rem;">
+                                                        <i class="fas fa-user"></i>
+                                                    </div>
+                                                {% endif %}
+                                            </div>
+                                            <span class="fw-semibold">{{ course.instructor.username }}</span>
+                                        </div>
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-users text-primary me-1"></i>
+                                            <span>{{ course.enrollments.count }} students</span>
+                                        </div>
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-play-circle text-info me-1"></i>
+                                            <span>{{ lessons.count }} lessons</span>
+                                        </div>
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-star text-warning me-1"></i>
+                                            <span>{{ course.rating|floatformat:1 }} ({{ course.total_ratings }} reviews)</span>
+                                        </div>
+                                    </div>
+                                    <div class="course-tags">
+                                        <span class="badge bg-primary me-2">{{ course.category }}</span>
+                                        <span class="badge bg-warning text-dark me-2">{{ course.difficulty_level }}</span>
+                                        <span class="badge bg-info me-2">{{ course.estimated_duration|default:"8 hours" }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card-body p-4 bg-light">
+                            <div class="text-center">
+                                {% if course.price > 0 %}
+                                    <div class="course-price mb-3">
+                                        <span class="h2 text-primary fw-bold">${{ course.price|floatformat:2 }}</span>
+                                        <small class="text-muted d-block">One-time payment</small>
+                                    </div>
+                                {% else %}
+                                    <div class="course-price mb-3">
+                                        <span class="h2 text-success fw-bold">Free</span>
+                                        <small class="text-muted d-block">No payment required</small>
+                                    </div>
+                                {% endif %}
+                                
+                                {% if user.is_authenticated %}
+                                    {% if user.role == 'student' %}
+                                        {% if enrollment %}
+                                            <div class="enrollment-status mb-3">
+                                                <div class="alert alert-success">
+                                                    <i class="fas fa-check-circle me-1"></i>You are enrolled in this course
+                                                </div>
+                                                <div class="progress mb-2" style="height: 8px;">
+                                                    <div class="progress-bar bg-success" role="progressbar" style="width: {{ enrollment.progress }}%">
+                                                    </div>
+                                                </div>
+                                                <small class="text-muted">{{ enrollment.progress }}% Complete</small>
+                                            </div>
+                                            <a href="{% url 'course_detail' course.id %}" class="btn btn-success btn-lg w-100 mb-2">
+                                                <i class="fas fa-play me-1"></i>Continue Learning
+                                            </a>
+                                        {% else %}
+                                            {% if course.price > 0 %}
+                                                <a href="{% url 'purchase_course' course.id %}" class="btn btn-primary btn-lg w-100 mb-2">
+                                                    <i class="fas fa-shopping-cart me-1"></i>Buy Now
+                                                </a>
+                                            {% else %}
+                                                <a href="{% url 'enroll_course' course.id %}" class="btn btn-success btn-lg w-100 mb-2">
+                                                    <i class="fas fa-user-plus me-1"></i>Enroll Free
+                                                </a>
+                                            {% endif %}
+                                        {% endif %}
+                                    {% elif user.role == 'instructor' and course.instructor == user %}
+                                        <div class="instructor-actions">
+                                            <a href="{% url 'add_lesson' course.id %}" class="btn btn-outline-primary w-100 mb-2">
+                                                <i class="fas fa-plus me-1"></i>Add Lesson
+                                            </a>
+                                            <a href="{% url 'add_assignment' course.id %}" class="btn btn-outline-success w-100 mb-2">
+                                                <i class="fas fa-tasks me-1"></i>Add Assignment
+                                            </a>
+                                        </div>
+                                    {% elif user.role == 'admin' %}
+                                        <div class="admin-actions">
+                                            <a href="{% url 'admin_courses' %}" class="btn btn-outline-primary w-100 mb-2">
+                                                <i class="fas fa-cog me-1"></i>Manage Course
+                                            </a>
+                                        </div>
+                                    {% endif %}
+                                {% else %}
+                                    <div class="alert alert-info mb-3">
+                                        <i class="fas fa-info-circle me-1"></i>Please login to {% if course.price > 0 %}purchase{% else %}enroll in{% endif %} this course
+                                    </div>
+                                    <a href="{% url 'login' %}" class="btn btn-primary btn-lg w-100 mb-2">
+                                        <i class="fas fa-sign-in-alt me-1"></i>Login to {% if course.price > 0 %}Purchase{% else %}Enroll{% endif %}
+                                    </a>
+                                {% endif %}
+                            </div>
+                            
+                            <!-- Course Stats -->
+                            <div class="course-stats">
+                                <div class="row text-center">
+                                    <div class="col-6 mb-3">
+                                        <div class="stat-item">
+                                            <h4 class="text-primary mb-1">{{ course.lessons.count }}</h4>
+                                            <small class="text-muted">Lessons</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 mb-3">
+                                        <div class="stat-item">
+                                            <h4 class="text-success mb-1">{{ course.assignments.count }}</h4>
+                                            <small class="text-muted">Assignments</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="stat-item">
+                                            <h4 class="text-warning mb-1">{{ course.enrollments.count }}</h4>
+                                            <small class="text-muted">Students</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="stat-item">
+                                            <h4 class="text-info mb-1">{{ course.estimated_duration|default:"8h" }}</h4>
+                                            <small class="text-muted">Duration</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Course Content -->
+        <div class="col-lg-8">
+            <!-- Course Description -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-info-circle me-2 text-primary"></i>About This Course
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="lead">{{ course.description }}</p>
+                </div>
+            </div>
+
+            <!-- Course Curriculum -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-list me-2 text-primary"></i>Course Curriculum
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if lessons %}
+                        <div class="accordion" id="lessonsAccordion">
+                            {% for lesson in lessons %}
+                            <div class="accordion-item border-0 mb-2">
+                                <h2 class="accordion-header" id="heading{{ lesson.id }}">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                            data-bs-target="#collapse{{ lesson.id }}" aria-expanded="false" 
+                                            aria-controls="collapse{{ lesson.id }}">
+                                        <div class="d-flex align-items-center w-100">
+                                            <div class="lesson-number me-3">
+                                                <span class="badge bg-primary rounded-circle">{{ forloop.counter }}</span>
+                                            </div>
+                                            <div class="lesson-info flex-grow-1">
+                                                <h6 class="mb-1">{{ lesson.title }}</h6>
+                                                <small class="text-muted">
+                                                    <i class="fas fa-clock me-1"></i>{{ lesson.duration|default:"15 min" }}
+                                                    {% if lesson.is_preview %}
+                                                        <span class="badge bg-success ms-2">Preview</span>
+                                                    {% endif %}
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </button>
+                                </h2>
+                                <div id="collapse{{ lesson.id }}" class="accordion-collapse collapse" 
+                                     aria-labelledby="heading{{ lesson.id }}" data-bs-parent="#lessonsAccordion">
+                                    <div class="accordion-body">
+                                        <p class="mb-3">{{ lesson.content|truncatewords:50 }}</p>
+                                        {% if lesson.video_url %}
+                                            <div class="video-preview mb-3">
+                                                <div class="ratio ratio-16x9">
+                                                    <iframe src="{{ lesson.video_url }}" 
+                                                            title="{{ lesson.title }}" 
+                                                            allowfullscreen></iframe>
+                                                </div>
+                                            </div>
+                                        {% endif %}
+                                        <a href="{% url 'lesson_detail' lesson.id %}" class="btn btn-outline-primary btn-sm">
+                                            <i class="fas fa-play me-1"></i>View Lesson
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-book-open fa-3x text-muted mb-3"></i>
+                            <h5 class="text-muted">No lessons available yet</h5>
+                            <p class="text-muted">Lessons will be added soon by the instructor</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Assignments -->
+            {% if assignments %}
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-tasks me-2 text-primary"></i>Assignments
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        {% for assignment in assignments %}
+                        <div class="col-md-6 mb-3">
+                            <div class="assignment-card card border h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title fw-bold">{{ assignment.title }}</h6>
+                                    <p class="card-text text-muted small">{{ assignment.description|truncatewords:15 }}</p>
+                                    <div class="assignment-meta">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <small class="text-muted">
+                                                <i class="fas fa-star me-1"></i>{{ assignment.max_points }} points
+                                            </small>
+                                            {% if assignment.due_date %}
+                                                <small class="{% if assignment.due_date < current_time %}text-danger{% else %}text-success{% endif %}">
+                                                    <i class="fas fa-clock me-1"></i>{{ assignment.due_date|date:"M d, Y" }}
+                                                </small>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <a href="{% url 'assignment_detail' assignment.id %}" class="btn btn-outline-primary btn-sm w-100">
+                                        <i class="fas fa-eye me-1"></i>View Assignment
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Instructor Info -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-chalkboard-teacher me-2 text-primary"></i>Instructor
+                    </h5>
+                </div>
+                <div class="card-body text-center">
+                    <div class="instructor-avatar mb-3">
+                        {% if course.instructor.profile_image %}
+                            <img src="{{ course.instructor.profile_image.url }}" 
+                                 alt="Instructor" class="rounded-circle" width="80" height="80" style="object-fit: cover;">
+                        {% else %}
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto" 
+                                 style="width: 80px; height: 80px; font-size: 2rem;">
+                                <i class="fas fa-user"></i>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <h6 class="fw-bold mb-1">{{ course.instructor.username }}</h6>
+                    <p class="text-muted small mb-3">{{ course.instructor.bio|default:"Experienced instructor" }}</p>
+                    <div class="instructor-stats">
+                        <div class="row text-center">
+                            <div class="col-6">
+                                <div class="stat-item">
+                                    <h6 class="text-primary mb-1">{{ course.instructor.courses_created.count }}</h6>
+                                    <small class="text-muted">Courses</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stat-item">
+                                    <h6 class="text-success mb-1">{{ course.instructor.courses_created.aggregate.total_students=0 }}</h6>
+                                    <small class="text-muted">Students</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course Features -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-star me-2 text-primary"></i>What You'll Learn
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            <small>Access to all course materials</small>
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            <small>Lifetime access to course content</small>
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            <small>Certificate of completion</small>
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            <small>Mobile and desktop access</small>
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            <small>Community support</small>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Course Reviews -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-comments me-2 text-primary"></i>Reviews
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-3">
+                        <div class="rating-display">
+                            <h2 class="text-warning mb-1">{{ course.rating|floatformat:1 }}</h2>
+                            <div class="stars mb-2">
+                                {% for i in "12345"|make_list %}
+                                    {% if forloop.counter <= course.rating %}
+                                        <i class="fas fa-star text-warning"></i>
+                                    {% else %}
+                                        <i class="far fa-star text-warning"></i>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                            <small class="text-muted">{{ course.total_ratings }} reviews</small>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <small class="text-muted">Be the first to review this course!</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add smooth animations
+    const cards = document.querySelectorAll('.card');
+    cards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 0.1}s`;
+        card.classList.add('fade-in');
+    });
+
+    // Add loading states to buttons
+    document.querySelectorAll('.btn').forEach(button => {
+        button.addEventListener('click', function() {
+            if (this.href && !this.href.includes('#')) {
+                this.innerHTML = '<span class="loading"></span> Loading...';
+                this.disabled = true;
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

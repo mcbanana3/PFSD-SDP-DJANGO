@@ -1,0 +1,446 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Instructor Dashboard - EduLearn Pro{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Welcome Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="hero-card card border-0 shadow-lg text-white">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h1 class="display-5 fw-bold mb-3">
+                                Welcome back, {{ user.first_name|default:user.username }}! 👨‍🏫
+                            </h1>
+                            <p class="lead mb-0">Ready to inspire and educate your students?</p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <div class="text-center">
+                                <h2 class="fw-bold mb-1">{{ courses.count }}</h2>
+                                <p class="mb-0 opacity-75">Total Courses</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Assignment Overview -->
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="stat-card card border-0 shadow-sm text-center">
+                <div class="card-body">
+                    <div class="stat-icon bg-primary text-white rounded-circle mx-auto mb-3">
+                        <i class="fas fa-tasks fa-lg"></i>
+                    </div>
+                    <h3 class="stat-number text-primary mb-1">{{ total_assignments }}</h3>
+                    <p class="text-muted mb-0">Total Assignments</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="stat-card card border-0 shadow-sm text-center">
+                <div class="card-body">
+                    <div class="stat-icon bg-warning text-white rounded-circle mx-auto mb-3">
+                        <i class="fas fa-clock fa-lg"></i>
+                    </div>
+                    <h3 class="stat-number text-warning mb-1">{{ pending_grades }}</h3>
+                    <p class="text-muted mb-0">Pending Grades</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="stat-card card border-0 shadow-sm text-center">
+                <div class="card-body">
+                    <div class="stat-icon bg-success text-white rounded-circle mx-auto mb-3">
+                        <i class="fas fa-users fa-lg"></i>
+                    </div>
+                    <h3 class="stat-number text-success mb-1">0</h3>
+                    <p class="text-muted mb-0">Total Students</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Main Content -->
+        <div class="col-lg-8">
+            <!-- My Courses -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-graduation-cap me-2 text-primary"></i>My Courses
+                    </h5>
+                    <a href="{% url 'create_course' %}" class="btn btn-primary btn-sm">
+                        <i class="fas fa-plus me-1"></i>Create Course
+                    </a>
+                </div>
+                <div class="card-body">
+                    {% if courses %}
+                        <div class="row">
+                            {% for course in courses %}
+                            <div class="col-md-6 mb-4">
+                                <div class="course-card card border-0 shadow-sm h-100">
+                                    <div class="course-image position-relative">
+                                        {% if course.thumbnail_url %}
+                                            <img src="{{ course.thumbnail_url }}" alt="{{ course.title }}" 
+                                                 class="card-img-top" style="height: 150px; object-fit: cover;">
+                                        {% else %}
+                                            <div class="bg-gradient-primary d-flex align-items-center justify-content-center" 
+                                                 style="height: 150px;">
+                                                <i class="fas fa-graduation-cap fa-3x text-white"></i>
+                                            </div>
+                                        {% endif %}
+                                        <div class="position-absolute top-0 end-0 m-2">
+                                            <span class="badge {% if course.is_published %}bg-success{% else %}bg-warning{% endif %}">
+                                                {% if course.is_published %}Published{% else %}Draft{% endif %}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="card-body d-flex flex-column">
+                                        <h6 class="card-title fw-bold mb-2">{{ course.title }}</h6>
+                                        <p class="card-text text-muted small mb-3">{{ course.description|truncatewords:15 }}</p>
+                                        
+                                        <div class="course-meta mb-3">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <small class="text-muted">
+                                                    <i class="fas fa-play-circle me-1"></i>{{ course.lessons.count }} lessons
+                                                </small>
+                                                <small class="text-muted">
+                                                    <i class="fas fa-users me-1"></i>{{ course.enrollments.count }} students
+                                                </small>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="course-actions d-flex gap-2 mt-auto">
+                                            <a href="{% url 'course_detail' course.id %}" class="btn btn-outline-primary btn-sm flex-grow-1">
+                                                <i class="fas fa-eye me-1"></i>View
+                                            </a>
+                                            <a href="{% url 'add_assignment' course.id %}" class="btn btn-outline-success btn-sm">
+                                                <i class="fas fa-plus me-1"></i>Add Assignment
+                                            </a>
+                                            <a href="{% url 'instructor_pending_grades' %}" class="btn btn-outline-warning btn-sm">
+                                                <i class="fas fa-graduation-cap me-1"></i>Grade
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-center py-5">
+                            <i class="fas fa-graduation-cap fa-3x text-muted mb-3"></i>
+                            <h5 class="text-muted">No courses created yet</h5>
+                            <p class="text-muted mb-4">Start creating amazing courses for your students!</p>
+                            <a href="{% url 'create_course' %}" class="btn btn-primary">
+                                <i class="fas fa-plus me-1"></i>Create Your First Course
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Recent Assignments -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-tasks me-2 text-primary"></i>Recent Assignments
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if recent_assignments %}
+                        {% for assignment in recent_assignments %}
+                        <div class="assignment-item d-flex align-items-center p-3 border rounded mb-2 card-hover-effect">
+                            <div class="assignment-icon bg-primary text-white rounded-circle me-3">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1">{{ assignment.title }}</h6>
+                                <p class="text-muted small mb-0">{{ assignment.course.title }}</p>
+                                <small class="text-muted">
+                                    <i class="fas fa-star me-1"></i>{{ assignment.max_points }} points
+                                    {% if assignment.due_date %}
+                                        | <i class="fas fa-clock me-1"></i>Due: {{ assignment.due_date|date:"M d, Y" }}
+                                    {% endif %}
+                                </small>
+                            </div>
+                            <div class="assignment-actions">
+                                <a href="{% url 'assignment_detail' assignment.id %}" class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-eye me-1"></i>View
+                                </a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-clipboard-list fa-2x text-muted mb-3"></i>
+                            <p class="text-muted mb-0">No assignments created yet</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Recent Submissions -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-file-alt me-2 text-success"></i>Recent Submissions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if recent_submissions %}
+                        {% for submission in recent_submissions %}
+                        <div class="submission-item d-flex align-items-center p-3 border rounded mb-2 card-hover-effect">
+                            <div class="submission-icon bg-success text-white rounded-circle me-3">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1">{{ submission.assignment.title }}</h6>
+                                <p class="text-muted small mb-0">
+                                    {{ submission.student.username }} - {{ submission.assignment.course.title }}
+                                </p>
+                                <small class="text-muted">
+                                    <i class="fas fa-clock me-1"></i>{{ submission.submitted_at|date:"M d, Y H:i" }}
+                                </small>
+                            </div>
+                            <div class="submission-status">
+                                {% if submission.status == 'graded' %}
+                                    <span class="badge bg-success">Graded</span>
+                                {% else %}
+                                    <span class="badge bg-warning">Pending</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-inbox fa-2x text-muted mb-3"></i>
+                            <p class="text-muted mb-0">No recent submissions</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Assignment Management -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-tasks me-2 text-warning"></i>Assignment Management
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'instructor_assignments' %}" class="btn btn-outline-primary">
+                            <i class="fas fa-list me-1"></i>View All Assignments
+                        </a>
+                        <a href="{% url 'instructor_pending_grades' %}" class="btn btn-outline-warning">
+                            <i class="fas fa-clock me-1"></i>Pending Grades ({{ pending_grades }})
+                        </a>
+                        <a href="#" class="btn btn-outline-success" onclick="showCreateAssignmentModal()">
+                            <i class="fas fa-plus me-1"></i>Create Assignment
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-bolt me-2 text-primary"></i>Quick Actions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'create_course' %}" class="btn btn-outline-primary">
+                            <i class="fas fa-plus me-1"></i>Create Course
+                        </a>
+                        <a href="#" class="btn btn-outline-secondary" onclick="showAddLessonModal()">
+                            <i class="fas fa-video me-1"></i>Add Lesson
+                        </a>
+                        <a href="#" class="btn btn-outline-info">
+                            <i class="fas fa-chart-bar me-1"></i>View Analytics
+                        </a>
+                        <a href="{% url 'profile' %}" class="btn btn-outline-success">
+                            <i class="fas fa-user me-1"></i>Edit Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Overview -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-chart-line me-2 text-info"></i>Performance Overview
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="performance-item mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="small fw-bold">Course Completion Rate</span>
+                            <span class="small text-muted">85%</span>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-success" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="performance-item mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="small fw-bold">Student Satisfaction</span>
+                            <span class="small text-muted">4.8/5</span>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-warning" style="width: 96%"></div>
+                        </div>
+                    </div>
+                    <div class="performance-item">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="small fw-bold">Assignment Grading</span>
+                            <span class="small text-muted">78%</span>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-info" style="width: 78%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tips for Instructors -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-lightbulb me-2 text-warning"></i>Teaching Tips
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="tip-item">
+                        <h6 class="fw-bold mb-2">
+                            <i class="fas fa-video text-primary me-2"></i>Engaging Videos
+                        </h6>
+                        <p class="text-muted small mb-0">Keep videos under 10 minutes for better engagement.</p>
+                    </div>
+                    <hr>
+                    <div class="tip-item">
+                        <h6 class="fw-bold mb-2">
+                            <i class="fas fa-comments text-success me-2"></i>Regular Feedback
+                        </h6>
+                        <p class="text-muted small mb-0">Provide timely feedback to keep students motivated.</p>
+                    </div>
+                    <hr>
+                    <div class="tip-item">
+                        <h6 class="fw-bold mb-2">
+                            <i class="fas fa-users text-info me-2"></i>Student Interaction
+                        </h6>
+                        <p class="text-muted small mb-0">Encourage discussion and peer learning.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Create Assignment Modal -->
+<div class="modal fade" id="createAssignmentModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Create New Assignment</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form method="POST" action="{% url 'add_assignment' 1 %}">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="course" class="form-label">Select Course</label>
+                        <select class="form-select" name="course" required>
+                            <option value="">Choose a course...</option>
+                            {% for course in courses %}
+                                <option value="{{ course.id }}">{{ course.title }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Assignment Title</label>
+                        <input type="text" class="form-control" name="title" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" name="description" rows="3" required></textarea>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="max_points" class="form-label">Max Points</label>
+                                <input type="number" class="form-control" name="max_points" value="100" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="due_date" class="form-label">Due Date</label>
+                                <input type="datetime-local" class="form-control" name="due_date">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Create Assignment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add smooth animations
+    const cards = document.querySelectorAll('.card');
+    cards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 0.1}s`;
+        card.classList.add('fade-in');
+    });
+
+    // Add hover effects
+    document.querySelectorAll('.course-card, .assignment-item, .submission-item').forEach(item => {
+        item.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px)';
+            this.style.boxShadow = '0 10px 25px rgba(0,0,0,0.1)';
+        });
+        
+        item.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+            this.style.boxShadow = '0 5px 15px rgba(0,0,0,0.08)';
+        });
+    });
+
+    // Add loading states to buttons
+    document.querySelectorAll('.btn').forEach(button => {
+        button.addEventListener('click', function() {
+            if (this.href && !this.href.includes('#')) {
+                this.innerHTML = '<span class="loading"></span> Loading...';
+                this.disabled = true;
+            }
+        });
+    });
+});
+
+function showCreateAssignmentModal() {
+    const modal = new bootstrap.Modal(document.getElementById('createAssignmentModal'));
+    modal.show();
+}
+
+function showAddLessonModal() {
+    // Implementation for add lesson modal
+    alert('Add Lesson functionality will be implemented soon!');
+}
+</script>
+{% endblock %}

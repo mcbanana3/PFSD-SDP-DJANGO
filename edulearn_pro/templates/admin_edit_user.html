@@ -1,0 +1,268 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Edit User - Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg">
+                <div class="card-header bg-gradient-warning text-white text-center py-4 rounded-top">
+                    <h3 class="mb-0 fw-bold">
+                        <i class="fas fa-user-edit me-2"></i>Edit User
+                    </h3>
+                    <p class="mb-0 opacity-75">{{ user.username }}</p>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <!-- User Role -->
+                        <div class="mb-4">
+                            <label for="role" class="form-label fw-bold">
+                                <i class="fas fa-user-tag me-1"></i>User Role
+                            </label>
+                            <select class="form-select form-select-lg" id="role" name="role" required>
+                                <option value="student" {% if user.role == 'student' %}selected{% endif %}>Student</option>
+                                <option value="instructor" {% if user.role == 'instructor' %}selected{% endif %}>Instructor</option>
+                                <option value="admin" {% if user.role == 'admin' %}selected{% endif %}>Admin</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Basic Information -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="first_name" class="form-label fw-bold">
+                                    <i class="fas fa-user me-1"></i>First Name
+                                </label>
+                                <input type="text" class="form-control" id="first_name" name="first_name" 
+                                       value="{{ user.first_name }}" placeholder="Enter first name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="last_name" class="form-label fw-bold">
+                                    <i class="fas fa-user me-1"></i>Last Name
+                                </label>
+                                <input type="text" class="form-control" id="last_name" name="last_name" 
+                                       value="{{ user.last_name }}" placeholder="Enter last name" required>
+                            </div>
+                        </div>
+                        
+                        <!-- Username -->
+                        <div class="mb-3">
+                            <label for="username" class="form-label fw-bold">
+                                <i class="fas fa-at me-1"></i>Username
+                            </label>
+                            <input type="text" class="form-control" id="username" name="username" 
+                                   value="{{ user.username }}" placeholder="Enter username" required>
+                            <div class="form-text">This will be used for login</div>
+                        </div>
+                        
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-bold">
+                                <i class="fas fa-envelope me-1"></i>Email Address
+                            </label>
+                            <input type="email" class="form-control" id="email" name="email" 
+                                   value="{{ user.email }}" placeholder="Enter email address" required>
+                        </div>
+                        
+                        <!-- Password -->
+                        <div class="mb-4">
+                            <label for="password" class="form-label fw-bold">
+                                <i class="fas fa-lock me-1"></i>New Password
+                            </label>
+                            <input type="password" class="form-control" id="password" name="password" 
+                                   placeholder="Enter new password (leave blank to keep current)">
+                            <div class="form-text">Leave blank to keep current password</div>
+                        </div>
+                        
+                        <!-- Additional Information -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold mb-3">
+                                <i class="fas fa-info-circle me-1"></i>Additional Information
+                            </h6>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="phone" class="form-label fw-bold">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" 
+                                           value="{{ user.phone }}" placeholder="Enter phone number">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="bio" class="form-label fw-bold">Bio</label>
+                                    <textarea class="form-control" id="bio" name="bio" rows="3" 
+                                              placeholder="Enter a brief bio">{{ user.bio }}</textarea>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Account Settings -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold mb-3">
+                                <i class="fas fa-cog me-1"></i>Account Settings
+                            </h6>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="is_active" name="is_active" 
+                                               {% if user.is_active %}checked{% endif %}>
+                                        <label class="form-check-label fw-bold" for="is_active">
+                                            Active Account
+                                        </label>
+                                        <div class="form-text">User can login and use the system</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="profile_public" name="profile_public" 
+                                               {% if user.profile_public %}checked{% endif %}>
+                                        <label class="form-check-label fw-bold" for="profile_public">
+                                            Public Profile
+                                        </label>
+                                        <div class="form-text">Profile visible to other users</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- User Statistics -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold mb-3">
+                                <i class="fas fa-chart-bar me-1"></i>User Statistics
+                            </h6>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="stat-card text-center p-3 border rounded">
+                                        <h6 class="text-primary mb-1">{{ user.date_joined|date:"M d, Y" }}</h6>
+                                        <small class="text-muted">Joined</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="stat-card text-center p-3 border rounded">
+                                        <h6 class="text-success mb-1">{{ user.last_login|date:"M d, Y" }}</h6>
+                                        <small class="text-muted">Last Login</small>
+                                    </div>
+                                </div>
+                                {% if user.role == 'student' %}
+                                <div class="col-md-3">
+                                    <div class="stat-card text-center p-3 border rounded">
+                                        <h6 class="text-info mb-1">{{ user.enrollments.count }}</h6>
+                                        <small class="text-muted">Enrollments</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="stat-card text-center p-3 border rounded">
+                                        <h6 class="text-warning mb-1">{{ user.submissions.count }}</h6>
+                                        <small class="text-muted">Submissions</small>
+                                    </div>
+                                </div>
+                                {% elif user.role == 'instructor' %}
+                                <div class="col-md-3">
+                                    <div class="stat-card text-center p-3 border rounded">
+                                        <h6 class="text-info mb-1">{{ user.courses.count }}</h6>
+                                        <small class="text-muted">Courses</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="stat-card text-center p-3 border rounded">
+                                        <h6 class="text-warning mb-1">{{ user.total_students }}</h6>
+                                        <small class="text-muted">Students</small>
+                                    </div>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'admin_users' %}" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-arrow-left me-1"></i>Cancel
+                            </a>
+                            <button type="submit" class="btn btn-warning btn-lg">
+                                <i class="fas fa-save me-1"></i>Update User
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Danger Zone -->
+            <div class="card border-0 shadow-sm mt-4 border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h6 class="mb-0">
+                        <i class="fas fa-exclamation-triangle me-2"></i>Danger Zone
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="fw-bold mb-1">Delete User</h6>
+                            <p class="text-muted mb-0">Permanently delete this user and all associated data</p>
+                        </div>
+                        <button class="btn btn-danger" onclick="confirmDelete({{ user.id }}, '{{ user.username }}', '{{ user.role }}')">
+                            <i class="fas fa-trash me-1"></i>Delete User
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm User Deletion</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete user <strong id="userName"></strong>?</p>
+                <div id="warningMessage" class="alert alert-warning" style="display: none;">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <strong>Warning:</strong> This user is an instructor with courses. Deleting them will also delete their courses and all related data.
+                </div>
+                <div id="studentWarning" class="alert alert-info" style="display: none;">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Note:</strong> This will also delete all their submissions, enrollments, and purchase history.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <form id="deleteForm" method="post" action="" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Delete User</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+function confirmDelete(userId, username, role) {
+    document.getElementById('userName').textContent = username;
+    document.getElementById('deleteForm').action = `/admin/users/${userId}/delete/`;
+    
+    // Show appropriate warning based on role
+    const warningMessage = document.getElementById('warningMessage');
+    const studentWarning = document.getElementById('studentWarning');
+    
+    if (role === 'instructor') {
+        warningMessage.style.display = 'block';
+        studentWarning.style.display = 'none';
+    } else if (role === 'student') {
+        warningMessage.style.display = 'none';
+        studentWarning.style.display = 'block';
+    } else {
+        warningMessage.style.display = 'none';
+        studentWarning.style.display = 'none';
+    }
+    
+    const modal = new bootstrap.Modal(document.getElementById('deleteModal'));
+    modal.show();
+}
+</script>
+{% endblock %}
+{% endblock %}

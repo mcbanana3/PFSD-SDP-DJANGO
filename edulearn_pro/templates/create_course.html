@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Create Course - EduLearn Pro{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg">
+                <div class="card-header bg-gradient-primary text-white text-center py-4 rounded-top">
+                    <h3 class="mb-0 fw-bold">
+                        <i class="fas fa-plus-circle me-2"></i>Create New Course
+                    </h3>
+                    <p class="mb-0 opacity-75">Share your knowledge with the world</p>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <!-- Course Title -->
+                        <div class="mb-4">
+                            <label for="title" class="form-label fw-bold">
+                                <i class="fas fa-graduation-cap me-1"></i>Course Title
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="title" name="title" 
+                                   placeholder="Enter course title" required>
+                        </div>
+                        
+                        <!-- Course Description -->
+                        <div class="mb-4">
+                            <label for="description" class="form-label fw-bold">
+                                <i class="fas fa-align-left me-1"></i>Course Description
+                            </label>
+                            <textarea class="form-control" id="description" name="description" rows="5" 
+                                      placeholder="Describe what students will learn in this course" required></textarea>
+                        </div>
+                        
+                        <!-- Course Details -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="category" class="form-label fw-bold">
+                                    <i class="fas fa-tags me-1"></i>Category
+                                </label>
+                                <select class="form-select" id="category" name="category">
+                                    <option value="Programming">Programming</option>
+                                    <option value="Design">Design</option>
+                                    <option value="Business">Business</option>
+                                    <option value="Marketing">Marketing</option>
+                                    <option value="Data Science">Data Science</option>
+                                    <option value="Web Development">Web Development</option>
+                                    <option value="Mobile Development">Mobile Development</option>
+                                    <option value="General">General</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="difficulty_level" class="form-label fw-bold">
+                                    <i class="fas fa-signal me-1"></i>Difficulty Level
+                                </label>
+                                <select class="form-select" id="difficulty_level" name="difficulty_level">
+                                    <option value="Beginner">Beginner</option>
+                                    <option value="Intermediate">Intermediate</option>
+                                    <option value="Advanced">Advanced</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="estimated_duration" class="form-label fw-bold">
+                                    <i class="fas fa-clock me-1"></i>Estimated Duration
+                                </label>
+                                <input type="text" class="form-control" id="estimated_duration" name="estimated_duration" 
+                                       placeholder="e.g., 8 hours, 2 weeks">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="price" class="form-label fw-bold">
+                                    <i class="fas fa-dollar-sign me-1"></i>Price ($)
+                                </label>
+                                <input type="number" class="form-control" id="price" name="price" 
+                                       min="0" step="0.01" placeholder="0.00 for free course">
+                            </div>
+                        </div>
+                        
+                        <!-- Course Thumbnail -->
+                        <div class="mb-4">
+                            <label for="thumbnail_url" class="form-label fw-bold">
+                                <i class="fas fa-image me-1"></i>Course Thumbnail URL
+                            </label>
+                            <input type="url" class="form-control" id="thumbnail_url" name="thumbnail_url" 
+                                   placeholder="https://example.com/image.jpg">
+                            <div class="form-text">Optional: Add a thumbnail image URL for your course</div>
+                        </div>
+                        
+                        <!-- Course Intro Video -->
+                        <div class="mb-4">
+                            <label for="intro_video_url" class="form-label fw-bold">
+                                <i class="fas fa-video me-1"></i>Intro Video URL
+                            </label>
+                            <input type="url" class="form-control" id="intro_video_url" name="intro_video_url" 
+                                   placeholder="https://youtube.com/watch?v=...">
+                            <div class="form-text">Optional: Add an intro video to showcase your course</div>
+                        </div>
+                        
+                        <!-- Course Settings -->
+                        <div class="mb-4">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="is_published" name="is_published">
+                                <label class="form-check-label fw-bold" for="is_published">
+                                    <i class="fas fa-globe me-1"></i>Publish Course
+                                </label>
+                                <div class="form-text">Check this to make your course visible to students</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-arrow-left me-1"></i>Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-save me-1"></i>Create Course
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Tips Card -->
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-header bg-info text-white">
+                    <h6 class="mb-0">
+                        <i class="fas fa-lightbulb me-2"></i>Course Creation Tips
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <ul class="mb-0">
+                        <li class="mb-2">Choose a clear, descriptive title that tells students what they'll learn</li>
+                        <li class="mb-2">Write a detailed description highlighting the course benefits</li>
+                        <li class="mb-2">Select the appropriate difficulty level for your target audience</li>
+                        <li class="mb-2">Add a compelling thumbnail image to attract students</li>
+                        <li class="mb-0">Consider creating an intro video to showcase your teaching style</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,452 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Admin Dashboard - EduLearn Pro{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Welcome Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="hero-card card border-0 shadow-lg text-white">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h1 class="display-5 fw-bold mb-3">
+                                Welcome back, {{ user.first_name|default:user.username }}! 👨‍💼
+                            </h1>
+                            <p class="lead mb-0">Manage your learning platform with powerful admin tools</p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <div class="text-center">
+                                <h2 class="fw-bold mb-1">{{ total_users }}</h2>
+                                <p class="mb-0 opacity-75">Total Users</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- System Statistics -->
+    <div class="row mb-4">
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="stat-card card border-0 shadow-sm text-center">
+                <div class="card-body">
+                    <div class="stat-icon bg-primary text-white rounded-circle mx-auto mb-3">
+                        <i class="fas fa-users fa-lg"></i>
+                    </div>
+                    <h3 class="stat-number text-primary mb-1">{{ total_users }}</h3>
+                    <p class="text-muted mb-0">Total Users</p>
+                    <div class="mt-2">
+                        <small class="text-success">
+                            <i class="fas fa-arrow-up me-1"></i>+12% this month
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="stat-card card border-0 shadow-sm text-center">
+                <div class="card-body">
+                    <div class="stat-icon bg-success text-white rounded-circle mx-auto mb-3">
+                        <i class="fas fa-graduation-cap fa-lg"></i>
+                    </div>
+                    <h3 class="stat-number text-success mb-1">{{ total_courses }}</h3>
+                    <p class="text-muted mb-0">Total Courses</p>
+                    <div class="mt-2">
+                        <small class="text-success">
+                            <i class="fas fa-arrow-up me-1"></i>+8% this month
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="stat-card card border-0 shadow-sm text-center">
+                <div class="card-body">
+                    <div class="stat-icon bg-warning text-white rounded-circle mx-auto mb-3">
+                        <i class="fas fa-tasks fa-lg"></i>
+                    </div>
+                    <h3 class="stat-number text-warning mb-1">{{ total_assignments }}</h3>
+                    <p class="text-muted mb-0">Total Assignments</p>
+                    <div class="mt-2">
+                        <small class="text-success">
+                            <i class="fas fa-arrow-up me-1"></i>+15% this month
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="stat-card card border-0 shadow-sm text-center">
+                <div class="card-body">
+                    <div class="stat-icon bg-info text-white rounded-circle mx-auto mb-3">
+                        <i class="fas fa-user-graduate fa-lg"></i>
+                    </div>
+                    <h3 class="stat-number text-info mb-1">{{ total_enrollments }}</h3>
+                    <p class="text-muted mb-0">Total Enrollments</p>
+                    <div class="mt-2">
+                        <small class="text-success">
+                            <i class="fas fa-arrow-up me-1"></i>+22% this month
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Statistics -->
+    <div class="row mb-4">
+        <div class="col-lg-4 col-md-6 mb-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="d-flex align-items-center justify-content-center mb-3">
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-primary mb-0">{{ user_stats.students }}</h4>
+                            <small class="text-muted">Students</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6 mb-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="d-flex align-items-center justify-content-center mb-3">
+                        <div class="bg-warning text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-warning mb-0">{{ user_stats.instructors }}</h4>
+                            <small class="text-muted">Instructors</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6 mb-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="d-flex align-items-center justify-content-center mb-3">
+                        <div class="bg-danger text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-danger mb-0">{{ user_stats.admins }}</h4>
+                            <small class="text-muted">Admins</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Main Content -->
+        <div class="col-lg-8">
+            <!-- Recent Activity -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-history me-2 text-primary"></i>Recent Activity
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="activity-timeline">
+                        {% if recent_users %}
+                            {% for user in recent_users %}
+                            <div class="activity-item d-flex align-items-center p-3 border rounded mb-2 card-hover-effect">
+                                <div class="activity-icon bg-primary text-white rounded-circle me-3">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1">{{ user.username }} joined</h6>
+                                    <p class="text-muted small mb-0">{{ user.date_joined|date:"M d, Y H:i" }}</p>
+                                </div>
+                                <div class="activity-status">
+                                    <span class="badge bg-{% if user.role == 'admin' %}danger{% elif user.role == 'instructor' %}warning{% else %}success{% endif %}">
+                                        {{ user.role.title }}
+                                    </span>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="text-center py-4">
+                                <i class="fas fa-clock fa-2x text-muted mb-3"></i>
+                                <p class="text-muted mb-0">No recent activity</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Courses -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-graduation-cap me-2 text-success"></i>Recent Courses
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if recent_courses %}
+                        {% for course in recent_courses %}
+                        <div class="course-item d-flex align-items-center p-3 border rounded mb-2 card-hover-effect">
+                            <div class="course-thumbnail me-3">
+                                {% if course.thumbnail_url %}
+                                    <img src="{{ course.thumbnail_url }}" alt="{{ course.title }}" 
+                                         class="rounded" style="width: 60px; height: 45px; object-fit: cover;">
+                                {% else %}
+                                    <div class="bg-gradient-primary rounded d-flex align-items-center justify-content-center" 
+                                         style="width: 60px; height: 45px;">
+                                        <i class="fas fa-graduation-cap text-white"></i>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1">{{ course.title }}</h6>
+                                <p class="text-muted small mb-0">by {{ course.instructor.username }}</p>
+                                <small class="text-muted">
+                                    <i class="fas fa-clock me-1"></i>{{ course.created_at|date:"M d, Y" }}
+                                </small>
+                            </div>
+                            <div class="course-status">
+                                <span class="badge {% if course.is_published %}bg-success{% else %}bg-warning{% endif %}">
+                                    {% if course.is_published %}Published{% else %}Draft{% endif %}
+                                </span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-book-open fa-2x text-muted mb-3"></i>
+                            <p class="text-muted mb-0">No courses available</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Recent Submissions -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-file-alt me-2 text-warning"></i>Recent Submissions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if recent_submissions %}
+                        {% for submission in recent_submissions %}
+                        <div class="submission-item d-flex align-items-center p-3 border rounded mb-2 card-hover-effect">
+                            <div class="submission-icon bg-warning text-white rounded-circle me-3">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1">{{ submission.assignment.title }}</h6>
+                                <p class="text-muted small mb-0">
+                                    {{ submission.student.username }} - {{ submission.assignment.course.title }}
+                                </p>
+                                <small class="text-muted">
+                                    <i class="fas fa-clock me-1"></i>{{ submission.submitted_at|date:"M d, Y H:i" }}
+                                </small>
+                            </div>
+                            <div class="submission-status">
+                                {% if submission.status == 'graded' %}
+                                    <span class="badge bg-success">Graded</span>
+                                {% else %}
+                                    <span class="badge bg-warning">Pending</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-inbox fa-2x text-muted mb-3"></i>
+                            <p class="text-muted mb-0">No recent submissions</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Quick Actions -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-bolt me-2 text-primary"></i>Quick Actions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'admin_users' %}" class="btn btn-outline-primary">
+                            <i class="fas fa-users me-1"></i>Manage Users
+                        </a>
+                        <a href="{% url 'admin_courses' %}" class="btn btn-outline-success">
+                            <i class="fas fa-graduation-cap me-1"></i>Manage Courses
+                        </a>
+                        <a href="{% url 'admin_assignments' %}" class="btn btn-outline-warning">
+                            <i class="fas fa-tasks me-1"></i>Manage Assignments
+                        </a>
+                        <a href="{% url 'admin_analytics' %}" class="btn btn-outline-info">
+                            <i class="fas fa-chart-bar me-1"></i>View Analytics
+                        </a>
+                        <a href="{% url 'admin_settings' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-cog me-1"></i>System Settings
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Health -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-heartbeat me-2 text-success"></i>System Health
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="health-item mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="small fw-bold">Server Status</span>
+                            <span class="badge bg-success">Online</span>
+                        </div>
+                    </div>
+                    <div class="health-item mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="small fw-bold">Database</span>
+                            <span class="badge bg-success">Healthy</span>
+                        </div>
+                    </div>
+                    <div class="health-item mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="small fw-bold">Storage</span>
+                            <span class="badge bg-warning">75% Used</span>
+                        </div>
+                        <div class="progress" style="height: 4px;">
+                            <div class="progress-bar bg-warning" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    <div class="health-item">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="small fw-bold">Performance</span>
+                            <span class="badge bg-success">Excellent</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course Statistics -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-chart-pie me-2 text-info"></i>Course Statistics
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="course-stats-item mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="small fw-bold">Published Courses</span>
+                            <span class="small text-muted">{{ course_stats.published }}</span>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-success" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="course-stats-item mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="small fw-bold">Draft Courses</span>
+                            <span class="small text-muted">{{ course_stats.draft }}</span>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-warning" style="width: 20%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Tips -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-lightbulb me-2 text-warning"></i>Admin Tips
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="tip-item">
+                        <h6 class="fw-bold mb-2">
+                            <i class="fas fa-shield-alt text-primary me-2"></i>Security
+                        </h6>
+                        <p class="text-muted small mb-0">Regularly review user permissions and system logs.</p>
+                    </div>
+                    <hr>
+                    <div class="tip-item">
+                        <h6 class="fw-bold mb-2">
+                            <i class="fas fa-chart-line text-success me-2"></i>Analytics
+                        </h6>
+                        <p class="text-muted small mb-0">Monitor user engagement and course completion rates.</p>
+                    </div>
+                    <hr>
+                    <div class="tip-item">
+                        <h6 class="fw-bold mb-2">
+                            <i class="fas fa-users text-info me-2"></i>User Management
+                        </h6>
+                        <p class="text-muted small mb-0">Keep user data organized and up-to-date.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add smooth animations
+    const cards = document.querySelectorAll('.card');
+    cards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 0.1}s`;
+        card.classList.add('fade-in');
+    });
+
+    // Add hover effects
+    document.querySelectorAll('.course-item, .activity-item, .submission-item').forEach(item => {
+        item.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateX(5px)';
+            this.style.boxShadow = '0 5px 15px rgba(0,0,0,0.1)';
+        });
+        
+        item.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateX(0)';
+            this.style.boxShadow = 'none';
+        });
+    });
+
+    // Add loading states to buttons
+    document.querySelectorAll('.btn').forEach(button => {
+        button.addEventListener('click', function() {
+            if (this.href && !this.href.includes('#')) {
+                this.innerHTML = '<span class="loading"></span> Loading...';
+                this.disabled = true;
+            }
+        });
+    });
+
+    // Add real-time updates simulation
+    setInterval(function() {
+        // Simulate real-time data updates
+        const statNumbers = document.querySelectorAll('.stat-number');
+        statNumbers.forEach(stat => {
+            const currentValue = parseInt(stat.textContent);
+            if (Math.random() > 0.8) { // 20% chance to update
+                const newValue = currentValue + Math.floor(Math.random() * 3);
+                stat.textContent = newValue;
+            }
+        });
+    }, 5000);
+});
+</script>
+{% endblock %}

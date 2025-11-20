@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Dashboard - EduLearn Pro{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Dashboard</h2>
+    <span class="text-muted">Welcome back, {{ user.username }}!</span>
+</div>
+
+{% if user.role == 'instructor' %}
+    {% include 'instructor_dashboard.html' %}
+{% elif user.role == 'admin' %}
+    {% include 'admin_dashboard.html' %}
+{% else %}
+    {% include 'student_dashboard.html' %}
+{% endif %}
+{% endblock %}

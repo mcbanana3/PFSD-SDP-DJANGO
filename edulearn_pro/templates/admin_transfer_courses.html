@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Transfer Courses - Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card border-0 shadow-lg">
+                <div class="card-header bg-gradient-info text-white text-center py-4 rounded-top">
+                    <h3 class="mb-0 fw-bold">
+                        <i class="fas fa-exchange-alt me-2"></i>Transfer Courses
+                    </h3>
+                    <p class="mb-0 opacity-75">Transfer courses from {{ user.username }} to another instructor</p>
+                </div>
+                <div class="card-body p-4">
+                    {% if courses %}
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <!-- Current Instructor Info -->
+                        <div class="mb-4">
+                            <div class="alert alert-info">
+                                <h6 class="fw-bold mb-2">
+                                    <i class="fas fa-user me-1"></i>Current Instructor: {{ user.username }}
+                                </h6>
+                                <p class="mb-0">Select courses to transfer and choose a new instructor to receive them.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- New Instructor Selection -->
+                        <div class="mb-4">
+                            <label for="new_instructor_id" class="form-label fw-bold">
+                                <i class="fas fa-user-plus me-1"></i>Transfer To Instructor
+                            </label>
+                            <select class="form-select form-select-lg" id="new_instructor_id" name="new_instructor_id" required>
+                                <option value="">Select an instructor to transfer courses to</option>
+                                {% for instructor in other_instructors %}
+                                <option value="{{ instructor.id }}">
+                                    {{ instructor.username }} ({{ instructor.first_name }} {{ instructor.last_name }})
+                                </option>
+                                {% endfor %}
+                            </select>
+                            {% if not other_instructors %}
+                            <div class="alert alert-warning mt-2">
+                                <i class="fas fa-exclamation-triangle me-1"></i>
+                                No other instructors available. You may need to create another instructor first.
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Course Selection -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold mb-3">
+                                <i class="fas fa-graduation-cap me-1"></i>Select Courses to Transfer
+                            </h6>
+                            
+                            <!-- Select All -->
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="select_all">
+                                    <label class="form-check-label fw-bold" for="select_all">
+                                        Select All Courses
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Course List -->
+                            <div class="row">
+                                {% for course in courses %}
+                                <div class="col-md-6 mb-3">
+                                    <div class="course-transfer-item border rounded p-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input course-checkbox" type="checkbox" 
+                                                   id="course_{{ course.id }}" name="selected_courses" value="{{ course.id }}">
+                                            <label class="form-check-label fw-bold" for="course_{{ course.id }}">
+                                                {{ course.title }}
+                                            </label>
+                                        </div>
+                                        <div class="course-details mt-2">
+                                            <small class="text-muted d-block">{{ course.description|truncatewords:15 }}</small>
+                                            <div class="course-stats d-flex justify-content-between mt-2">
+                                                <span class="badge bg-primary">{{ course.enrollments.count }} students</span>
+                                                <span class="badge bg-info">{{ course.lessons.count }} lessons</span>
+                                                <span class="badge bg-warning">{{ course.assignments.count }} assignments</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        
+                        <!-- Transfer Summary -->
+                        <div class="mb-4">
+                            <div class="alert alert-warning">
+                                <h6 class="fw-bold mb-2">
+                                    <i class="fas fa-exclamation-triangle me-1"></i>Transfer Summary
+                                </h6>
+                                <ul class="mb-0">
+                                    <li>Selected courses will be transferred to the new instructor</li>
+                                    <li>All course content (lessons, assignments) will be transferred</li>
+                                    <li>Student enrollments will remain intact</li>
+                                    <li>Course statistics and analytics will be preserved</li>
+                                    <li>This action cannot be undone</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'admin_users' %}" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-arrow-left me-1"></i>Cancel
+                            </a>
+                            <button type="submit" class="btn btn-info btn-lg" id="transferBtn" disabled>
+                                <i class="fas fa-exchange-alt me-1"></i>Transfer Selected Courses
+                            </button>
+                        </div>
+                    </form>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-graduation-cap fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted">No Courses Found</h5>
+                        <p class="text-muted">This instructor doesn't have any courses to transfer.</p>
+                        <a href="{% url 'admin_users' %}" class="btn btn-primary">
+                            <i class="fas fa-arrow-left me-1"></i>Back to Users
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Transfer Guidelines -->
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-header bg-info text-white">
+                    <h6 class="mb-0">
+                        <i class="fas fa-lightbulb me-2"></i>Course Transfer Guidelines
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <ul class="mb-0">
+                        <li class="mb-2">Only transfer courses when an instructor is leaving or changing roles</li>
+                        <li class="mb-2">Ensure the receiving instructor is qualified to teach the courses</li>
+                        <li class="mb-2">Notify students about the instructor change if necessary</li>
+                        <li class="mb-2">Review course content after transfer to ensure everything is intact</li>
+                        <li class="mb-0">Keep a record of course transfers for administrative purposes</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const selectAllCheckbox = document.getElementById('select_all');
+    const courseCheckboxes = document.querySelectorAll('.course-checkbox');
+    const transferBtn = document.getElementById('transferBtn');
+    const instructorSelect = document.getElementById('new_instructor_id');
+    
+    // Select all functionality
+    selectAllCheckbox.addEventListener('change', function() {
+        courseCheckboxes.forEach(checkbox => {
+            checkbox.checked = this.checked;
+        });
+        updateTransferButton();
+    });
+    
+    // Individual checkbox change
+    courseCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            updateTransferButton();
+            updateSelectAllState();
+        });
+    });
+    
+    // Instructor selection change
+    instructorSelect.addEventListener('change', function() {
+        updateTransferButton();
+    });
+    
+    function updateSelectAllState() {
+        const checkedCount = document.querySelectorAll('.course-checkbox:checked').length;
+        const totalCount = courseCheckboxes.length;
+        
+        if (checkedCount === 0) {
+            selectAllCheckbox.indeterminate = false;
+            selectAllCheckbox.checked = false;
+        } else if (checkedCount === totalCount) {
+            selectAllCheckbox.indeterminate = false;
+            selectAllCheckbox.checked = true;
+        } else {
+            selectAllCheckbox.indeterminate = true;
+        }
+    }
+    
+    function updateTransferButton() {
+        const selectedCourses = document.querySelectorAll('.course-checkbox:checked').length;
+        const selectedInstructor = instructorSelect.value;
+        
+        if (selectedCourses > 0 && selectedInstructor) {
+            transferBtn.disabled = false;
+            transferBtn.innerHTML = `<i class="fas fa-exchange-alt me-1"></i>Transfer ${selectedCourses} Course${selectedCourses > 1 ? 's' : ''}`;
+        } else {
+            transferBtn.disabled = true;
+            transferBtn.innerHTML = '<i class="fas fa-exchange-alt me-1"></i>Transfer Selected Courses';
+        }
+    }
+    
+    // Initialize button state
+    updateTransferButton();
+});
+</script>
+{% endblock %}
+{% endblock %}

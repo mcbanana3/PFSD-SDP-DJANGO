@@ -1,0 +1,312 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Student Dashboard - EduLearn Pro{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Welcome Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="hero-card card border-0 shadow-lg text-white">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h1 class="display-5 fw-bold mb-3">
+                                Welcome back, {{ user.first_name|default:user.username }}! 👋
+                            </h1>
+                            <p class="lead mb-0">Ready to continue your learning journey?</p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <div class="streak-display">
+                                <div class="text-center">
+                                    <h2 class="fw-bold mb-1">7</h2>
+                                    <p class="mb-0 opacity-75">Day Streak</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Main Content -->
+        <div class="col-lg-8">
+            <!-- Continue Learning -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-play-circle me-2 text-primary"></i>Continue Learning
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if enrolled_courses %}
+                        {% for course in enrolled_courses %}
+                        <div class="continue-item d-flex align-items-center p-3 border rounded mb-3 card-hover-effect">
+                            <div class="course-thumbnail me-3">
+                                {% if course.thumbnail_url %}
+                                    <img src="{{ course.thumbnail_url }}" alt="{{ course.title }}" 
+                                         class="rounded" style="width: 80px; height: 60px; object-fit: cover;">
+                                {% else %}
+                                    <div class="bg-gradient-primary rounded d-flex align-items-center justify-content-center" 
+                                         style="width: 80px; height: 60px;">
+                                        <i class="fas fa-graduation-cap text-white"></i>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="fw-bold mb-1">{{ course.title }}</h6>
+                                <p class="text-muted small mb-2">{{ course.description|truncatewords:15 }}</p>
+                                <div class="progress mb-2" style="height: 6px;">
+                                    <div class="progress-bar bg-success" role="progressbar" style="width: 25%">
+                                    </div>
+                                </div>
+                                <small class="text-muted">25% Complete</small>
+                            </div>
+                            <div class="course-actions">
+                                <a href="{% url 'course_detail' course.id %}" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-play me-1"></i>Continue
+                                </a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="text-center py-5">
+                            <i class="fas fa-graduation-cap fa-3x text-muted mb-3"></i>
+                            <h5 class="text-muted">No courses enrolled</h5>
+                            <p class="text-muted mb-4">Start your learning journey by enrolling in a course!</p>
+                            <a href="{% url 'courses' %}" class="btn btn-primary">
+                                <i class="fas fa-search me-1"></i>Browse Courses
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-history me-2 text-info"></i>Recent Activity
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if recent_submissions %}
+                        {% for submission in recent_submissions %}
+                        <div class="activity-item d-flex align-items-center p-3 border rounded mb-2 card-hover-effect">
+                            <div class="activity-icon bg-primary text-white rounded-circle me-3">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1">{{ submission.assignment.title }}</h6>
+                                <p class="text-muted small mb-0">{{ submission.assignment.course.title }}</p>
+                            </div>
+                            <div class="activity-status">
+                                {% if submission.status == 'graded' %}
+                                    <span class="badge bg-success">Graded</span>
+                                {% else %}
+                                    <span class="badge bg-warning">Submitted</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-clipboard-list fa-2x text-muted mb-3"></i>
+                            <p class="text-muted mb-0">No recent activity</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Upcoming Assignments -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-calendar-alt me-2 text-warning"></i>Upcoming Assignments
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if recent_assignments %}
+                        {% for assignment in recent_assignments %}
+                        <div class="assignment-item d-flex align-items-center p-3 border rounded mb-2 card-hover-effect">
+                            <div class="assignment-icon bg-warning text-white rounded-circle me-3">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1">{{ assignment.title }}</h6>
+                                <p class="text-muted small mb-0">{{ assignment.course.title }}</p>
+                                {% if assignment.due_date %}
+                                    <small class="text-muted">
+                                        <i class="fas fa-clock me-1"></i>Due: {{ assignment.due_date|date:"M d, Y" }}
+                                    </small>
+                                {% endif %}
+                            </div>
+                            <div class="assignment-actions">
+                                <a href="{% url 'assignment_detail' assignment.id %}" class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-eye me-1"></i>View
+                                </a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-calendar-check fa-2x text-muted mb-3"></i>
+                            <p class="text-muted mb-0">No upcoming assignments</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Learning Stats -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-chart-bar me-2 text-success"></i>Learning Stats
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-6 mb-3">
+                            <div class="stat-item">
+                                <h4 class="text-primary mb-1">{{ total_courses }}</h4>
+                                <small class="text-muted">Courses</small>
+                            </div>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <div class="stat-item">
+                                <h4 class="text-success mb-1">12</h4>
+                                <small class="text-muted">Lessons</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stat-item">
+                                <h4 class="text-warning mb-1">{{ completed_assignments }}</h4>
+                                <small class="text-muted">Assignments</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stat-item">
+                                <h4 class="text-info mb-1">2.5h</h4>
+                                <small class="text-muted">Study Time</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning Streak -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-fire me-2 text-warning"></i>Learning Streak
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-3">
+                        <h2 class="fw-bold text-warning mb-1">7 Days</h2>
+                        <p class="text-muted mb-0">Keep it up!</p>
+                    </div>
+                    <div class="streak-calendar d-flex justify-content-center gap-1">
+                        {% for day in "1234567"|make_list %}
+                        <div class="streak-day bg-success rounded" style="width: 20px; height: 20px;"></div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-bolt me-2 text-primary"></i>Quick Actions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'courses' %}" class="btn btn-outline-primary">
+                            <i class="fas fa-search me-1"></i>Browse Courses
+                        </a>
+                        <a href="{% url 'profile' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-user me-1"></i>Edit Profile
+                        </a>
+                        <a href="#" class="btn btn-outline-info">
+                            <i class="fas fa-certificate me-1"></i>My Certificates
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning Tips -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-lightbulb me-2 text-warning"></i>Learning Tips
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="tip-item">
+                        <h6 class="fw-bold mb-2">
+                            <i class="fas fa-clock text-primary me-2"></i>Study Daily
+                        </h6>
+                        <p class="text-muted small mb-0">Consistent daily practice helps retain information better.</p>
+                    </div>
+                    <hr>
+                    <div class="tip-item">
+                        <h6 class="fw-bold mb-2">
+                            <i class="fas fa-bookmark text-success me-2"></i>Take Notes
+                        </h6>
+                        <p class="text-muted small mb-0">Write down key concepts to reinforce your learning.</p>
+                    </div>
+                    <hr>
+                    <div class="tip-item">
+                        <h6 class="fw-bold mb-2">
+                            <i class="fas fa-users text-info me-2"></i>Join Discussions
+                        </h6>
+                        <p class="text-muted small mb-0">Engage with other learners to deepen understanding.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add smooth animations
+    const cards = document.querySelectorAll('.card');
+    cards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 0.1}s`;
+        card.classList.add('fade-in');
+    });
+
+    // Add hover effects to course items
+    document.querySelectorAll('.continue-item, .activity-item, .assignment-item').forEach(item => {
+        item.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateX(5px)';
+            this.style.boxShadow = '0 5px 15px rgba(0,0,0,0.1)';
+        });
+        
+        item.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateX(0)';
+            this.style.boxShadow = 'none';
+        });
+    });
+
+    // Add loading states to buttons
+    document.querySelectorAll('.btn').forEach(button => {
+        button.addEventListener('click', function() {
+            if (this.href && !this.href.includes('#')) {
+                this.innerHTML = '<span class="loading"></span> Loading...';
+                this.disabled = true;
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

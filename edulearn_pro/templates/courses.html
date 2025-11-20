@@ -1,0 +1,330 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Courses - EduLearn Pro{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5">
+    <!-- Hero Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="hero-card card border-0 shadow-lg text-white overflow-hidden">
+                <div class="card-body p-5 position-relative">
+                    <div class="row align-items-center">
+                        <div class="col-lg-8">
+                            <h1 class="display-4 fw-bold mb-3 gradient-text">
+                                Discover Amazing Courses
+                            </h1>
+                            <p class="lead mb-4 opacity-90">
+                                Learn from industry experts and advance your career with our comprehensive online courses
+                            </p>
+                            <div class="d-flex flex-wrap gap-3">
+                                <span class="badge bg-white text-primary px-3 py-2">
+                                    <i class="fas fa-users me-1"></i>10,000+ Students
+                                </span>
+                                <span class="badge bg-white text-primary px-3 py-2">
+                                    <i class="fas fa-star me-1"></i>4.9/5 Rating
+                                </span>
+                                <span class="badge bg-white text-primary px-3 py-2">
+                                    <i class="fas fa-certificate me-1"></i>Certificates
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 text-center">
+                            <div class="floating">
+                                <i class="fas fa-graduation-cap" style="font-size: 8rem; opacity: 0.3;"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search and Filters -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <form method="GET" class="row g-3">
+                        <div class="col-md-4">
+                            <div class="input-group">
+                                <span class="input-group-text bg-primary text-white">
+                                    <i class="fas fa-search"></i>
+                                </span>
+                                <input type="text" class="form-control" name="search" 
+                                       placeholder="Search courses..." value="{{ search_query }}">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select" name="category">
+                                <option value="">All Categories</option>
+                                <option value="Programming" {% if category == 'Programming' %}selected{% endif %}>Programming</option>
+                                <option value="Web Development" {% if category == 'Web Development' %}selected{% endif %}>Web Development</option>
+                                <option value="Data Science" {% if category == 'Data Science' %}selected{% endif %}>Data Science</option>
+                                <option value="Design" {% if category == 'Design' %}selected{% endif %}>Design</option>
+                                <option value="Business" {% if category == 'Business' %}selected{% endif %}>Business</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select" name="difficulty">
+                                <option value="">All Levels</option>
+                                <option value="Beginner" {% if difficulty == 'Beginner' %}selected{% endif %}>Beginner</option>
+                                <option value="Intermediate" {% if difficulty == 'Intermediate' %}selected{% endif %}>Intermediate</option>
+                                <option value="Advanced" {% if difficulty == 'Advanced' %}selected{% endif %}>Advanced</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-filter me-1"></i>Filter
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Courses Grid -->
+    <div class="row" id="coursesGrid">
+        {% for course in courses %}
+        <div class="col-lg-4 col-md-6 mb-4 course-item" data-title="{{ course.title|lower }}" data-instructor="{{ course.instructor.username|lower }}" data-category="programming">
+            <div class="course-card card border-0 shadow-sm h-100 card-hover-effect">
+                <!-- Course Image -->
+                <div class="course-image position-relative">
+                    {% if course.thumbnail_url %}
+                        <img src="{{ course.thumbnail_url }}" alt="{{ course.title }}" class="card-img-top" style="height: 200px; object-fit: cover;">
+                    {% else %}
+                        <!-- Random thumbnail based on course category -->
+                        {% with random_images="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=200&fit=crop,https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=400&h=200&fit=crop,https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=200&fit=crop" %}
+                            {% with random_index=forloop.counter0|add:course.id|divisibleby:3 %}
+                                {% if random_index == 0 %}
+                                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=200&fit=crop" alt="{{ course.title }}" class="card-img-top" style="height: 200px; object-fit: cover;">
+                                {% elif random_index == 1 %}
+                                    <img src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=400&h=200&fit=crop" alt="{{ course.title }}" class="card-img-top" style="height: 200px; object-fit: cover;">
+                                {% else %}
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=200&fit=crop" alt="{{ course.title }}" class="card-img-top" style="height: 200px; object-fit: cover;">
+                                {% endif %}
+                            {% endwith %}
+                        {% endwith %}
+                    {% endif %}
+                    <div class="position-absolute top-0 end-0 m-3">
+                        <span class="badge bg-success rounded-pill">
+                            <i class="fas fa-play me-1"></i>{{ course.lessons.count }} Lessons
+                        </span>
+                    </div>
+                    <div class="position-absolute top-0 start-0 m-3">
+                        <span class="badge bg-warning text-dark rounded-pill">
+                            {{ course.difficulty_level }}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Course Content -->
+                <div class="card-body d-flex flex-column">
+                    <div class="mb-3">
+                        <h5 class="card-title fw-bold mb-2">{{ course.title }}</h5>
+                        <p class="card-text text-muted small mb-3">
+                            {{ course.description|truncatewords:20 }}
+                        </p>
+                    </div>
+
+                    <!-- Course Meta -->
+                    <div class="course-meta mb-3">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="instructor-avatar me-2">
+                                {% if course.instructor.profile_image %}
+                                    <img src="{{ course.instructor.profile_image.url }}" 
+                                         alt="Instructor" class="rounded-circle" width="24" height="24" style="object-fit: cover;">
+                                {% else %}
+                                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" 
+                                         style="width: 24px; height: 24px; font-size: 0.7rem;">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <small class="text-muted">{{ course.instructor.username }}</small>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="course-stats">
+                                <small class="text-muted">
+                                    <i class="fas fa-users me-1"></i>{{ course.enrollments.count }} students
+                                </small>
+                            </div>
+                            <div class="course-rating">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-star text-warning me-1"></i>
+                                    <small class="text-muted">{{ course.rating|floatformat:1 }}</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Course Price and Action -->
+                    <div class="mt-auto">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="course-price">
+                                {% if course.price > 0 %}
+                                    <span class="h5 text-primary fw-bold mb-0">${{ course.price|floatformat:2 }}</span>
+                                {% else %}
+                                    <span class="h5 text-success fw-bold mb-0">Free</span>
+                                {% endif %}
+                            </div>
+                            <div class="course-duration">
+                                <small class="text-muted">
+                                    <i class="fas fa-clock me-1"></i>{{ course.estimated_duration|default:"8 hours" }}
+                                </small>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-grid gap-2">
+                            {% if user.is_authenticated %}
+                                {% if user.role == 'student' %}
+                                    {% if course in user.enrollments.all %}
+                                        <a href="{% url 'course_detail' course.id %}" class="btn btn-success">
+                                            <i class="fas fa-play me-1"></i>Continue Learning
+                                        </a>
+                                    {% else %}
+                                        {% if course.price > 0 %}
+                                            <a href="{% url 'purchase_course' course.id %}" class="btn btn-primary">
+                                                <i class="fas fa-shopping-cart me-1"></i>Buy Now
+                                            </a>
+                                        {% else %}
+                                            <a href="{% url 'enroll_course' course.id %}" class="btn btn-success">
+                                                <i class="fas fa-user-plus me-1"></i>Enroll Free
+                                            </a>
+                                        {% endif %}
+                                    {% endif %}
+                                {% elif user.role == 'instructor' and course.instructor == user %}
+                                    <a href="{% url 'course_detail' course.id %}" class="btn btn-outline-primary">
+                                        <i class="fas fa-edit me-1"></i>Manage Course
+                                    </a>
+                                {% elif user.role == 'admin' %}
+                                    <a href="{% url 'course_detail' course.id %}" class="btn btn-outline-primary">
+                                        <i class="fas fa-eye me-1"></i>View Course
+                                    </a>
+                                {% endif %}
+                            {% else %}
+                                {% if course.price > 0 %}
+                                    <a href="{% url 'purchase_course' course.id %}" class="btn btn-primary">
+                                        <i class="fas fa-shopping-cart me-1"></i>Buy Now
+                                    </a>
+                                {% else %}
+                                    <a href="{% url 'enroll_course' course.id %}" class="btn btn-success">
+                                        <i class="fas fa-user-plus me-1"></i>Enroll Free
+                                    </a>
+                                {% endif %}
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="text-center py-5">
+                <div class="mb-4">
+                    <i class="fas fa-search fa-4x text-muted mb-3"></i>
+                    <h4 class="text-muted">No courses found</h4>
+                    <p class="text-muted">Try adjusting your search criteria or browse all courses</p>
+                </div>
+                <a href="{% url 'courses' %}" class="btn btn-primary">
+                    <i class="fas fa-refresh me-1"></i>View All Courses
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if courses.has_other_pages %}
+    <div class="row mt-5">
+        <div class="col-12">
+            <nav aria-label="Courses pagination">
+                <ul class="pagination justify-content-center">
+                    {% if courses.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page=1{% if search_query %}&search={{ search_query }}{% endif %}{% if category %}&category={{ category }}{% endif %}{% if difficulty %}&difficulty={{ difficulty }}{% endif %}">
+                                <i class="fas fa-angle-double-left"></i>
+                            </a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ courses.previous_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if category %}&category={{ category }}{% endif %}{% if difficulty %}&difficulty={{ difficulty }}{% endif %}">
+                                <i class="fas fa-angle-left"></i>
+                            </a>
+                        </li>
+                    {% endif %}
+
+                    {% for num in courses.paginator.page_range %}
+                        {% if courses.number == num %}
+                            <li class="page-item active">
+                                <span class="page-link">{{ num }}</span>
+                            </li>
+                        {% elif num > courses.number|add:'-3' and num < courses.number|add:'3' %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ num }}{% if search_query %}&search={{ search_query }}{% endif %}{% if category %}&category={{ category }}{% endif %}{% if difficulty %}&difficulty={{ difficulty }}{% endif %}">{{ num }}</a>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if courses.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ courses.next_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if category %}&category={{ category }}{% endif %}{% if difficulty %}&difficulty={{ difficulty }}{% endif %}">
+                                <i class="fas fa-angle-right"></i>
+                            </a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ courses.paginator.num_pages }}{% if search_query %}&search={{ search_query }}{% endif %}{% if category %}&category={{ category }}{% endif %}{% if difficulty %}&difficulty={{ difficulty }}{% endif %}">
+                                <i class="fas fa-angle-double-right"></i>
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add smooth animations to course cards
+    const courseCards = document.querySelectorAll('.course-card');
+    courseCards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 0.1}s`;
+        card.classList.add('fade-in');
+    });
+
+    // Add search functionality
+    const searchInput = document.querySelector('input[name="search"]');
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const courseItems = document.querySelectorAll('.course-item');
+            
+            courseItems.forEach(item => {
+                const title = item.dataset.title;
+                const instructor = item.dataset.instructor;
+                
+                if (title.includes(searchTerm) || instructor.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    }
+
+    // Add loading states to buttons
+    document.querySelectorAll('.btn').forEach(button => {
+        button.addEventListener('click', function() {
+            if (this.href && !this.href.includes('#')) {
+                this.innerHTML = '<span class="loading"></span> Loading...';
+                this.disabled = true;
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

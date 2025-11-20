@@ -1,0 +1,268 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Course Management - Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="fw-bold mb-1">
+                        <i class="fas fa-graduation-cap me-2 text-primary"></i>Course Management
+                    </h2>
+                    <p class="text-muted mb-0">Manage all courses and their content</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="{% url 'create_course' %}" class="btn btn-success">
+                        <i class="fas fa-plus me-1"></i>Create Course
+                    </a>
+                    <a href="{% url 'dashboard' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-arrow-left me-1"></i>Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Course Statistics -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm text-center">
+                <div class="card-body">
+                    <h4 class="text-primary mb-1">{{ courses.paginator.count }}</h4>
+                    <p class="text-muted mb-0 small">Total Courses</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm text-center">
+                <div class="card-body">
+                    <h4 class="text-success mb-1">
+                        {% for course in courses %}{% if course.is_published %}{{ forloop.counter0|add:1 }}{% endif %}{% endfor %}
+                    </h4>
+                    <p class="text-muted mb-0 small">Published</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm text-center">
+                <div class="card-body">
+                    <h4 class="text-warning mb-1">
+                        {% for course in courses %}{% if not course.is_published %}{{ forloop.counter0|add:1 }}{% endif %}{% endfor %}
+                    </h4>
+                    <p class="text-muted mb-0 small">Drafts</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm text-center">
+                <div class="card-body">
+                    <h4 class="text-info mb-1">
+                        {% for course in courses %}{{ course.enrollments.count }}{% if not forloop.last %}+{% endif %}{% endfor %}
+                    </h4>
+                    <p class="text-muted mb-0 small">Total Enrollments</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Courses Grid -->
+    <div class="row">
+        {% for course in courses %}
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <!-- Course Image -->
+                <div class="course-image position-relative">
+                    {% if course.thumbnail_url %}
+                        <img src="{{ course.thumbnail_url }}" alt="{{ course.title }}" 
+                             class="card-img-top" style="height: 200px; object-fit: cover;">
+                    {% else %}
+                        <div class="bg-gradient-primary d-flex align-items-center justify-content-center" 
+                             style="height: 200px;">
+                            <i class="fas fa-graduation-cap fa-3x text-white opacity-75"></i>
+                        </div>
+                    {% endif %}
+                    <div class="position-absolute top-0 end-0 m-3">
+                        <span class="badge {% if course.is_published %}bg-success{% else %}bg-warning{% endif %}">
+                            {% if course.is_published %}Published{% else %}Draft{% endif %}
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="card-body">
+                    <!-- Course Header -->
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h5 class="card-title fw-bold mb-0">{{ course.title }}</h5>
+                        <div class="course-rating">
+                            <div class="stars">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                            </div>
+                            <small class="text-muted">({{ course.rating|default:"4.8" }})</small>
+                        </div>
+                    </div>
+                    
+                    <!-- Course Description -->
+                    <p class="card-text text-muted mb-3">{{ course.description|truncatewords:20 }}</p>
+                    
+                    <!-- Course Stats -->
+                    <div class="course-stats d-flex justify-content-between align-items-center mb-3">
+                        <div class="stat-item">
+                            <i class="fas fa-users text-primary me-1"></i>
+                            <span class="small">{{ course.enrollments.count }} students</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-play-circle text-info me-1"></i>
+                            <span class="small">{{ course.lessons.count }} lessons</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-signal text-success me-1"></i>
+                            <span class="small">{{ course.difficulty_level }}</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Instructor Info -->
+                    <div class="instructor-info d-flex align-items-center mb-3">
+                        <div class="instructor-avatar me-3">
+                            {% if course.instructor.profile_image %}
+                                <img src="{{ course.instructor.profile_image.url }}" 
+                                     alt="Instructor" class="rounded-circle" width="40" height="40">
+                            {% else %}
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" 
+                                     style="width: 40px; height: 40px; font-size: 1rem;">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <h6 class="mb-0 small fw-bold">{{ course.instructor.username }}</h6>
+                            <small class="text-muted">Instructor</small>
+                        </div>
+                    </div>
+                    
+                    <!-- Course Footer -->
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="course-price">
+                            {% if course.price > 0 %}
+                                <span class="h6 text-primary mb-0">${{ course.price }}</span>
+                            {% else %}
+                                <span class="h6 text-success mb-0">Free</span>
+                            {% endif %}
+                        </div>
+                        <div class="course-actions">
+                            <div class="btn-group" role="group">
+                                <a href="{% url 'course_detail' course.id %}" class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a href="#" class="btn btn-outline-secondary btn-sm">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <button class="btn btn-outline-danger btn-sm" onclick="confirmDelete({{ course.id }}, '{{ course.title }}')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="text-center py-5">
+                <i class="fas fa-graduation-cap fa-3x text-muted mb-3"></i>
+                <h5 class="text-muted">No courses found</h5>
+                <p class="text-muted">No courses have been created yet.</p>
+                <a href="{% url 'create_course' %}" class="btn btn-primary">
+                    <i class="fas fa-plus me-1"></i>Create First Course
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if courses.has_other_pages %}
+    <div class="row mt-4">
+        <div class="col-12">
+            <nav aria-label="Course pagination">
+                <ul class="pagination justify-content-center">
+                    {% if courses.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page=1">&laquo; First</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ courses.previous_page_number }}">Previous</a>
+                        </li>
+                    {% endif %}
+
+                    {% for num in courses.paginator.page_range %}
+                        {% if courses.number == num %}
+                            <li class="page-item active">
+                                <span class="page-link">{{ num }}</span>
+                            </li>
+                        {% elif num > courses.number|add:'-3' and num < courses.number|add:'3' %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if courses.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ courses.next_page_number }}">Next</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ courses.paginator.num_pages }}">Last &raquo;</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Course Deletion</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete course <strong id="courseName"></strong>?</p>
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <strong>Warning:</strong> This will also delete all lessons, assignments, enrollments, and submissions associated with this course.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <form id="deleteForm" method="post" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Delete Course</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+function confirmDelete(courseId, courseTitle) {
+    document.getElementById('courseName').textContent = courseTitle;
+    document.getElementById('deleteForm').action = `/admin/courses/${courseId}/delete/`;
+    
+    const modal = new bootstrap.Modal(document.getElementById('deleteModal'));
+    modal.show();
+}
+</script>
+{% endblock %}
+{% endblock %}

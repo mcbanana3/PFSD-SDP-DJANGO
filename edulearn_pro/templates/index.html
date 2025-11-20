@@ -1,0 +1,1440 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}EduLearn Pro - Transform Your Future Through Learning{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section position-relative overflow-hidden" style="min-height: 100vh; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); position: relative; z-index: 1;">
+    <div class="hero-bg-gradient" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 1;"></div>
+    <div class="hero-particles" id="particles-js" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 2;"></div>
+
+    <div class="container position-relative" style="z-index: 10;">
+        <div class="row align-items-center" style="min-height: 100vh; padding: 2rem 0;">
+            <div class="col-lg-6">
+                <div class="hero-badge mb-4">
+                    <span class="badge bg-warning text-dark px-4 py-2 rounded-pill fs-6" style="display: inline-block;">
+                        <i class="fas fa-star me-2"></i> #1 Learning Platform
+                    </span>
+                </div>
+
+                <h1 class="display-1 fw-bold text-white mb-4" style="font-size: 3.5rem; color: #ffffff !important;">
+                    Master New Skills with
+                    <span class="text-gradient-warning" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: block;">EduLearn Pro</span>
+                </h1>
+
+                <p class="lead mb-5 fs-5" style="color: rgba(255, 255, 255, 0.8);">
+                    Join over 100,000+ students worldwide. Learn from industry experts with interactive courses,
+                    hands-on projects, and personalized learning paths.
+                </p>
+
+                <div class="hero-buttons d-flex flex-wrap gap-3 mb-5">
+                    <a href="{% url 'register' %}" class="btn btn-warning btn-lg px-5 py-3 rounded-pill shadow-lg">
+                        <i class="fas fa-rocket me-2"></i>Start Learning Free
+                        <span class="btn-glow"></span>
+                    </a>
+                    <a href="#courses" class="btn btn-outline-light btn-lg px-5 py-3 rounded-pill">
+                        <i class="fas fa-play me-2"></i>Watch Demo
+                    </a>
+                </div>
+
+                <div class="hero-stats d-flex flex-wrap gap-4" style="color: rgba(255, 255, 255, 0.8);">
+                    <div class="stat-item" style="background: rgba(255, 255, 255, 0.1); padding: 1rem; border-radius: 1rem; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2);">
+                        <div class="stat-number fw-bold text-white fs-4" style="color: #ffffff !important;">100K+</div>
+                        <div class="stat-label">Students</div>
+                    </div>
+                    <div class="stat-item" style="background: rgba(255, 255, 255, 0.1); padding: 1rem; border-radius: 1rem; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2);">
+                        <div class="stat-number fw-bold text-white fs-4" style="color: #ffffff !important;">500+</div>
+                        <div class="stat-label">Courses</div>
+                    </div>
+                    <div class="stat-item" style="background: rgba(255, 255, 255, 0.1); padding: 1rem; border-radius: 1rem; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2);">
+                        <div class="stat-number fw-bold text-white fs-4" style="color: #ffffff !important;">50+</div>
+                        <div class="stat-label">Instructors</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="hero-visual position-relative">
+                    <div class="hero-card-1 floating-card">
+                        <div class="card bg-white shadow-lg border-0 rounded-4 p-4">
+                            <div class="d-flex align-items-center">
+                                <div class="avatar bg-primary rounded-circle me-3">
+                                    <i class="fas fa-user text-white"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0 fw-bold">Sarah Johnson</h6>
+                                    <small class="text-muted">Completed Python Course</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-card-2 floating-card">
+                        <div class="card bg-success shadow-lg border-0 rounded-4 p-4">
+                            <div class="text-center">
+                                <i class="fas fa-trophy fs-1 text-warning mb-3"></i>
+                                <h6 class="fw-bold mb-1">Certificate Earned!</h6>
+                                <small class="text-muted">Data Science Mastery</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-main-visual">
+                        <div class="hero-glow"></div>
+                        <img src="https://via.placeholder.com/500x400/4f46e5/ffffff?text=Learning+Platform" alt="Learning Platform" class="img-fluid rounded-4 shadow-lg">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-scroll-indicator">
+        <div class="scroll-mouse">
+            <div class="scroll-wheel"></div>
+        </div>
+        <p class="text-white-50 mt-2">Scroll to explore</p>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="features-section py-6 bg-light" style="padding: 6rem 0; background: #f8fafc;">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="display-4 fw-bold mb-4" style="color: #1f2937;">
+                    Why Choose <span class="text-gradient-primary" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">EduLearn Pro</span>?
+                </h2>
+                <p class="lead text-muted max-width-lg mx-auto" style="max-width: 600px; color: #6b7280;">
+                    Experience learning like never before with our cutting-edge features designed for modern learners.
+                </p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card h-100 text-center p-4 rounded-4 shadow-sm hover-lift" style="transition: all 0.3s ease; border: none; background: white; border-radius: 1rem;">
+                    <div class="feature-icon mb-4">
+                        <div class="icon-circle bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px; background: rgba(99, 102, 241, 0.1) !important; border-radius: 50%; display: flex; margin: 0 auto 1rem;">
+                            <i class="fas fa-brain fs-2 text-primary" style="color: #6366f1; font-size: 2rem;"></i>
+                        </div>
+                    </div>
+                    <h4 class="fw-bold mb-3" style="color: #1f2937;">AI-Powered Learning</h4>
+                    <p class="text-muted" style="color: #6b7280;">
+                        Personalized learning paths adapted to your pace and learning style using advanced AI algorithms.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card h-100 text-center p-4 rounded-4 shadow-sm hover-lift">
+                    <div class="feature-icon mb-4">
+                        <div class="icon-circle bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center">
+                            <i class="fas fa-users fs-2 text-success"></i>
+                        </div>
+                    </div>
+                    <h4 class="fw-bold mb-3">Expert Instructors</h4>
+                    <p class="text-muted">
+                        Learn from industry professionals with years of experience at top companies worldwide.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-card h-100 text-center p-4 rounded-4 shadow-sm hover-lift">
+                    <div class="feature-icon mb-4">
+                        <div class="icon-circle bg-warning bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center">
+                            <i class="fas fa-certificate fs-2 text-warning"></i>
+                        </div>
+                    </div>
+                    <h4 class="fw-bold mb-3">Certified Learning</h4>
+                    <p class="text-muted">
+                        Earn industry-recognized certificates upon course completion to boost your career.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                <div class="feature-card h-100 text-center p-4 rounded-4 shadow-sm hover-lift">
+                    <div class="feature-icon mb-4">
+                        <div class="icon-circle bg-info bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center">
+                            <i class="fas fa-mobile-alt fs-2 text-info"></i>
+                        </div>
+                    </div>
+                    <h4 class="fw-bold mb-3">Learn Anywhere</h4>
+                    <p class="text-muted">
+                        Access courses on any device - desktop, tablet, or mobile with offline viewing capability.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                <div class="feature-card h-100 text-center p-4 rounded-4 shadow-sm hover-lift">
+                    <div class="feature-icon mb-4">
+                        <div class="icon-circle bg-danger bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center">
+                            <i class="fas fa-project-diagram fs-2 text-danger"></i>
+                        </div>
+                    </div>
+                    <h4 class="fw-bold mb-3">Hands-on Projects</h4>
+                    <p class="text-muted">
+                        Build real-world projects and add them to your portfolio to showcase your skills.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+                <div class="feature-card h-100 text-center p-4 rounded-4 shadow-sm hover-lift">
+                    <div class="feature-icon mb-4">
+                        <div class="icon-circle bg-secondary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center">
+                            <i class="fas fa-comments fs-2 text-secondary"></i>
+                        </div>
+                    </div>
+                    <h4 class="fw-bold mb-3">Community Support</h4>
+                    <p class="text-muted">
+                        Join a vibrant community of learners and get help from peers and mentors anytime.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Popular Courses Section -->
+<section id="courses" class="courses-section py-6 bg-white">
+    <div class="container">
+        <div class="row text-center mb-5" data-aos="fade-up">
+            <div class="col-12">
+                <h2 class="display-4 fw-bold mb-4">
+                    Popular <span class="text-gradient-primary">Courses</span>
+                </h2>
+                <p class="lead text-muted max-width-lg mx-auto">
+                    Start your learning journey with our most loved courses, trusted by thousands of students.
+                </p>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            {% for course in courses %}
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="course-card-modern h-100 rounded-4 shadow-sm overflow-hidden hover-lift">
+                    <div class="course-image position-relative">
+                        <div class="course-bg-gradient"></div>
+                        <div class="course-icon">
+                            <i class="fab fa-python fs-1 text-white opacity-75"></i>
+                        </div>
+                        <div class="course-badges position-absolute top-0 end-0 p-3">
+                            {% if course.difficulty_level == 'Beginner' %}
+                            <span class="badge bg-success rounded-pill">Beginner</span>
+                            {% elif course.difficulty_level == 'Intermediate' %}
+                            <span class="badge bg-warning text-dark rounded-pill">Intermediate</span>
+                            {% else %}
+                            <span class="badge bg-danger rounded-pill">Advanced</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="course-content p-4">
+                        <div class="course-category mb-2">
+                            <span class="badge bg-primary bg-opacity-10 text-primary">{{ course.category }}</span>
+                        </div>
+
+                        <h5 class="course-title fw-bold mb-3">{{ course.title }}</h5>
+                        <p class="course-description text-muted mb-3">{{ course.description|truncatechars:120 }}</p>
+
+                        <div class="course-meta d-flex align-items-center justify-content-between mb-3">
+                            <div class="instructor-info d-flex align-items-center">
+                                <div class="instructor-avatar bg-primary bg-opacity-20 rounded-circle me-2">
+                                    <i class="fas fa-user text-primary"></i>
+                                </div>
+                                <small class="text-muted">{{ course.instructor.username }}</small>
+                            </div>
+                            <div class="course-rating">
+                                <div class="stars text-warning me-1">
+                                    {% for i in "12345"|make_list %}
+                                    <i class="fas fa-star"></i>
+                                    {% endfor %}
+                                </div>
+                                <small class="text-muted">{{ course.total_ratings }}</small>
+                            </div>
+                        </div>
+
+                        <div class="course-footer d-flex align-items-center justify-content-between">
+                            <div class="course-price">
+                                {% if course.price == 0 %}
+                                <span class="price-current fw-bold text-success">FREE</span>
+                                {% else %}
+                                <span class="price-current fw-bold text-primary">${{ course.price }}</span>
+                                {% endif %}
+                            </div>
+                            <a href="{% url 'course_detail' course.id %}" class="btn btn-primary btn-sm rounded-pill px-3">
+                                <i class="fas fa-arrow-right me-1"></i>Enroll
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <div class="empty-state py-5">
+                    <i class="fas fa-book-open fs-1 text-muted mb-3"></i>
+                    <h5 class="text-muted">No courses available at the moment</h5>
+                    <p class="text-muted">Check back soon for new exciting courses!</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="text-center" data-aos="fade-up">
+            <a href="{% url 'courses' %}" class="btn btn-primary btn-lg px-5 py-3 rounded-pill shadow-lg">
+                <i class="fas fa-th-large me-2"></i>View All Courses
+                <span class="btn-glow"></span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section py-6 bg-light">
+    <div class="container">
+        <div class="row text-center mb-5" data-aos="fade-up">
+            <div class="col-12">
+                <h2 class="display-4 fw-bold mb-4">
+                    What Our <span class="text-gradient-success">Students</span> Say
+                </h2>
+                <p class="lead text-muted max-width-lg mx-auto">
+                    Real success stories from real people who transformed their careers with EduLearn Pro.
+                </p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="testimonial-card-modern h-100 p-4 rounded-4 shadow-sm bg-white">
+                    <div class="testimonial-stars mb-3">
+                        {% for i in "12345"|make_list %}
+                        <i class="fas fa-star text-warning"></i>
+                        {% endfor %}
+                    </div>
+                    <p class="testimonial-text mb-4">
+                        "EduLearn Pro completely transformed my career. I went from zero programming knowledge to landing a senior developer role in just 8 months!"
+                    </p>
+                    <div class="testimonial-author d-flex align-items-center">
+                        <div class="author-avatar bg-primary rounded-circle me-3">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-0">Sarah Johnson</h6>
+                            <small class="text-muted">Senior Software Engineer</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="testimonial-card-modern h-100 p-4 rounded-4 shadow-sm bg-white">
+                    <div class="testimonial-stars mb-3">
+                        {% for i in "12345"|make_list %}
+                        <i class="fas fa-star text-warning"></i>
+                        {% endfor %}
+                    </div>
+                    <p class="testimonial-text mb-4">
+                        "The data science curriculum is incredible. The hands-on projects and real-world applications made complex concepts crystal clear. Now I'm leading data initiatives at a Fortune 500 company."
+                    </p>
+                    <div class="testimonial-author d-flex align-items-center">
+                        <div class="author-avatar bg-success rounded-circle me-3">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-0">Michael Chen</h6>
+                            <small class="text-muted">Data Science Lead</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="testimonial-card-modern h-100 p-4 rounded-4 shadow-sm bg-white">
+                    <div class="testimonial-stars mb-3">
+                        {% for i in "12345"|make_list %}
+                        <i class="fas fa-star text-warning"></i>
+                        {% endfor %}
+                    </div>
+                    <p class="testimonial-text mb-4">
+                        "As someone with no tech background, I was intimidated by coding. EduLearn Pro made learning accessible and enjoyable. Now I run my own successful freelance development business!"
+                    </p>
+                    <div class="testimonial-author d-flex align-items-center">
+                        <div class="author-avatar bg-info rounded-circle me-3">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-0">Emma Rodriguez</h6>
+                            <small class="text-muted">Freelance Developer</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="stats-section py-6 bg-gradient-primary text-white">
+    <div class="container">
+        <div class="row text-center mb-5" data-aos="fade-up">
+            <div class="col-12">
+                <h2 class="display-4 fw-bold mb-4">Trusted by Learners Worldwide</h2>
+                <p class="lead text-white-75 max-width-lg mx-auto">
+                    Join a global community of successful learners who are building brighter futures.
+                </p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-card text-center">
+                    <div class="stat-icon mb-3">
+                        <i class="fas fa-users fs-1 text-warning"></i>
+                    </div>
+                    <div class="stat-number display-4 fw-bold mb-2">100K+</div>
+                    <div class="stat-label">Active Students</div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-card text-center">
+                    <div class="stat-icon mb-3">
+                        <i class="fas fa-graduation-cap fs-1 text-success"></i>
+                    </div>
+                    <div class="stat-number display-4 fw-bold mb-2">500+</div>
+                    <div class="stat-label">Expert Courses</div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat-card text-center">
+                    <div class="stat-icon mb-3">
+                        <i class="fas fa-certificate fs-1 text-info"></i>
+                    </div>
+                    <div class="stat-number display-4 fw-bold mb-2">50K+</div>
+                    <div class="stat-label">Certificates Issued</div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                <div class="stat-card text-center">
+                    <div class="stat-icon mb-3">
+                        <i class="fas fa-globe fs-1 text-danger"></i>
+                    </div>
+                    <div class="stat-number display-4 fw-bold mb-2">120+</div>
+                    <div class="stat-label">Countries</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA Section -->
+<section class="final-cta-section py-6 bg-dark text-white position-relative overflow-hidden">
+    <div class="cta-bg-pattern"></div>
+    <div class="container position-relative">
+        <div class="row align-items-center">
+            <div class="col-lg-8" data-aos="fade-right">
+                <h2 class="display-4 fw-bold mb-4">
+                    Ready to Transform Your <span class="text-gradient-warning">Future</span>?
+                </h2>
+                <p class="lead text-white-75 mb-4">
+                    Join over 100,000+ students who are already building their dream careers.
+                    Start learning today with our 7-day free trial - no credit card required.
+                </p>
+
+                <div class="cta-features mb-4">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                <small>7-day free trial</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                <small>No credit card required</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                <small>Cancel anytime</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 text-lg-end" data-aos="fade-left">
+                <div class="cta-card bg-white text-dark p-4 rounded-4 shadow-lg">
+                    <h4 class="fw-bold mb-3">Start Your Journey Today</h4>
+                    <a href="{% url 'register' %}" class="btn btn-warning btn-lg w-100 mb-3 rounded-pill">
+                        <i class="fas fa-rocket me-2"></i>Get Started Free
+                        <span class="btn-glow"></span>
+                    </a>
+                    <small class="text-muted text-center d-block">
+                        Join thousands of successful learners
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section - GUARANTEED VISIBLE -->
+<section id="features" class="py-5 bg-light">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8 text-center">
+                <span class="badge bg-primary text-white px-3 py-2 rounded-pill mb-3">
+                    <i class="fas fa-star me-2"></i>Amazing Features
+                </span>
+                <h2 class="display-5 fw-bold text-dark mb-4">
+                    Why Choose <span style="color: #6366f1;">EduLearn Pro</span>?
+                </h2>
+                <p class="lead text-muted">
+                    Experience the future of learning with our cutting-edge platform designed 
+                    to accelerate your growth and unlock your potential.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Features Grid -->
+        <div class="row g-4 mb-5">
+            <!-- Feature 1: AI Learning -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm text-center p-4">
+                    <div class="mb-4">
+                        <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                            <i class="fas fa-brain fs-2"></i>
+                        </div>
+                    </div>
+                    <h4 class="fw-bold mb-3 text-dark">AI-Powered Learning</h4>
+                    <p class="text-muted mb-4">
+                        Our advanced AI algorithms create personalized learning paths that adapt to your 
+                        pace, style, and goals for maximum efficiency.
+                    </p>
+                    <div class="text-primary fw-bold">
+                        <span class="fs-4">3x</span> Faster Learning
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature 2: Expert Mentorship -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm text-center p-4">
+                    <div class="mb-4">
+                        <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                            <i class="fas fa-user-graduate fs-2"></i>
+                        </div>
+                    </div>
+                    <h4 class="fw-bold mb-3 text-dark">Expert Mentorship</h4>
+                    <p class="text-muted mb-4">
+                        Get guidance from industry professionals with years of experience. 
+                        1-on-1 sessions, code reviews, and career advice included.
+                    </p>
+                    <div class="text-success fw-bold">
+                        <span class="fs-4">500+</span> Expert Mentors
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature 3: Real Projects -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm text-center p-4">
+                    <div class="mb-4">
+                        <div class="bg-warning text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                            <i class="fas fa-rocket fs-2"></i>
+                        </div>
+                    </div>
+                    <h4 class="fw-bold mb-3 text-dark">Real-World Projects</h4>
+                    <p class="text-muted mb-4">
+                        Build impressive portfolios with real industry projects. 
+                        Work on actual client problems and showcase your skills.
+                    </p>
+                    <div class="text-warning fw-bold">
+                        <span class="fs-4">100+</span> Live Projects
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature 4: Global Community -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm text-center p-4">
+                    <div class="mb-4">
+                        <div class="bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                            <i class="fas fa-globe-americas fs-2"></i>
+                        </div>
+                    </div>
+                    <h4 class="fw-bold mb-3 text-dark">Global Community</h4>
+                    <p class="text-muted mb-4">
+                        Connect with learners worldwide. Join study groups, participate in 
+                        hackathons, and build lasting professional relationships.
+                    </p>
+                    <div class="text-info fw-bold">
+                        <span class="fs-4">150+</span> Countries
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature 5: Certificates -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm text-center p-4">
+                    <div class="mb-4">
+                        <div class="bg-secondary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                            <i class="fas fa-certificate fs-2"></i>
+                        </div>
+                    </div>
+                    <h4 class="fw-bold mb-3 text-dark">Industry Certificates</h4>
+                    <p class="text-muted mb-4">
+                        Earn recognized certificates from top companies like Google, Microsoft, 
+                        and Amazon. Boost your career prospects instantly.
+                    </p>
+                    <div class="text-secondary fw-bold">
+                        <span class="fs-4">50+</span> Certifications
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature 6: Career Support -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm text-center p-4">
+                    <div class="mb-4">
+                        <div class="bg-danger text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                            <i class="fas fa-briefcase fs-2"></i>
+                        </div>
+                    </div>
+                    <h4 class="fw-bold mb-3 text-dark">Career Support</h4>
+                    <p class="text-muted mb-4">
+                        From resume building to interview prep and job placement assistance. 
+                        We're with you every step of your career journey.
+                    </p>
+                    <div class="text-danger fw-bold">
+                        <span class="fs-4">85%</span> Job Placement
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CTA -->
+        <div class="row">
+            <div class="col-12 text-center">
+                <div class="bg-primary text-white rounded-4 p-5">
+                    <h3 class="fw-bold mb-3">Ready to Transform Your Career?</h3>
+                    <p class="mb-4">Join thousands of successful learners who've accelerated their careers</p>
+                    <a href="{% url 'register' %}" class="btn btn-warning btn-lg px-5 py-3">
+                        <i class="fas fa-user-plus me-2"></i>Start Free Trial
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Popular Courses Section - GUARANTEED VISIBLE -->
+<section id="courses" class="py-5 bg-dark text-white">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8 text-center">
+                <span class="badge bg-warning text-dark px-3 py-2 rounded-pill mb-3">
+                    <i class="fas fa-fire me-2"></i>Trending Courses
+                </span>
+                <h2 class="display-5 fw-bold text-white mb-4">
+                    Most <span style="color: #fbbf24;">Popular</span> Courses
+                </h2>
+                <p class="lead text-white-50">
+                    Join thousands of students already learning these in-demand skills
+                </p>
+            </div>
+        </div>
+        
+        <div class="row g-4 mb-5">
+            {% for course in courses %}
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="card bg-secondary text-white h-100 border-0">
+                    <div class="card-header bg-primary text-center p-4">
+                        <i class="fab fa-python fs-1 mb-3"></i>
+                        <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-2">{{ course.difficulty_level }}</span>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="mb-2">
+                            <span class="badge bg-primary text-white">{{ course.category }}</span>
+                            <div class="float-end">
+                                <i class="fas fa-star text-warning"></i>
+                                <small>{{ course.rating }} ({{ course.total_ratings }})</small>
+                            </div>
+                        </div>
+                        <h5 class="fw-bold mb-3">{{ course.title }}</h5>
+                        <p class="text-white-50 mb-3">{{ course.description|truncatechars:100 }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                {% if course.price == 0 %}
+                                <span class="h5 fw-bold text-success">FREE</span>
+                                {% else %}
+                                <span class="h5 fw-bold text-warning">${{ course.price }}</span>
+                                {% endif %}
+                            </div>
+                            <a href="{% url 'course_detail' course.id %}" class="btn btn-warning btn-sm">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-white-50">No courses available at the moment.</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="text-center">
+            <a href="{% url 'courses' %}" class="btn btn-warning btn-lg px-5 py-3">
+                <i class="fas fa-graduation-cap me-2"></i>View All Courses
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section - GUARANTEED VISIBLE -->
+<section id="testimonials" class="py-5 bg-light">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8 text-center">
+                <span class="badge bg-success text-white px-3 py-2 rounded-pill mb-3">
+                    <i class="fas fa-quote-left me-2"></i>Student Success Stories
+                </span>
+                <h2 class="display-5 fw-bold text-dark mb-4">
+                    What Our <span style="color: #6366f1;">Students</span> Say
+                </h2>
+                <p class="lead text-muted">
+                    Join thousands of satisfied learners who have transformed their careers with EduLearn Pro
+                </p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Testimonial 1 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Sarah Johnson</h6>
+                                <small class="text-muted">Software Developer</small>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="text-muted mb-0">"The Python course helped me land my dream job as a software developer. The instructors are amazing and the content is top-notch!"</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial 2 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Michael Chen</h6>
+                                <small class="text-muted">Data Scientist</small>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="text-muted mb-0">"Excellent platform with hands-on projects. The machine learning course gave me the skills I needed to transition into data science."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial 3 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-warning text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Emily Rodriguez</h6>
+                                <small class="text-muted">UX Designer</small>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="text-muted mb-0">"The web design course was incredibly comprehensive. I now have the confidence to create beautiful, user-friendly websites."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA Section - GUARANTEED VISIBLE -->
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h2 class="display-5 fw-bold mb-3">Ready to Start Your Learning Journey?</h2>
+                <p class="lead mb-4">Join over 50,000 students who are already learning with EduLearn Pro. Start your transformation today!</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a href="{% url 'register' %}" class="btn btn-warning btn-lg px-5 py-3">
+                    <i class="fas fa-rocket me-2"></i>Get Started Now
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+                            <div class="course-price">
+                                <span class="price-current fw-bold text-success">FREE</span>
+                            </div>
+                            
+                            <a href="{% url 'courses' %}" class="btn btn-outline-primary btn-sm course-cta">
+                                <i class="fas fa-arrow-right me-1"></i>View Course
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="course-card-premium h-100">
+                    <div class="course-image">
+                        <div class="course-placeholder bg-gradient-success d-flex align-items-center justify-content-center">
+                            <i class="fas fa-chart-line fa-3x text-white opacity-50"></i>
+                        </div>
+                        <div class="course-overlay">
+                            <div class="course-badges">
+                                <span class="badge bg-warning text-dark rounded-pill">Intermediate</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="course-content">
+                        <div class="course-category">
+                            <span class="badge bg-success bg-opacity-20 text-success">Data Science</span>
+                        </div>
+                        
+                        <h4 class="course-title fw-bold mb-2">Data Science Masterclass</h4>
+                        <p class="course-description text-muted">Master data analysis, machine learning, and AI with Python and industry-standard tools.</p>
+                        
+                        <div class="course-meta d-flex align-items-center justify-content-between mb-3">
+                            <div class="instructor-info d-flex align-items-center">
+                                <div class="instructor-avatar bg-success rounded-circle me-2">
+                                    <i class="fas fa-user text-white"></i>
+                                </div>
+                                <small class="text-muted">Prof. Michael Chen</small>
+                            </div>
+                            <div class="course-rating">
+                                <div class="stars text-warning">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <small class="text-muted">(890)</small>
+                            </div>
+                        </div>
+                        
+                        <div class="course-footer d-flex align-items-center justify-content-between">
+                            <div class="course-price">
+                                <span class="price-current fw-bold text-primary">$199</span>
+                                <span class="price-original text-muted text-decoration-line-through ms-2">$299</span>
+                            </div>
+                            
+                            <a href="{% url 'courses' %}" class="btn btn-outline-primary btn-sm course-cta">
+                                <i class="fas fa-arrow-right me-1"></i>View Course
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="course-card-premium h-100">
+                    <div class="course-image">
+                        <div class="course-placeholder bg-gradient-warning d-flex align-items-center justify-content-center">
+                            <i class="fas fa-paint-brush fa-3x text-white opacity-50"></i>
+                        </div>
+                        <div class="course-overlay">
+                            <div class="course-badges">
+                                <span class="badge bg-warning text-dark rounded-pill">Beginner</span>
+                                <span class="badge bg-danger rounded-pill">HOT</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="course-content">
+                        <div class="course-category">
+                            <span class="badge bg-warning bg-opacity-20 text-warning">Design</span>
+                        </div>
+                        
+                        <h4 class="course-title fw-bold mb-2">UI/UX Design Fundamentals</h4>
+                        <p class="course-description text-muted">Create stunning user interfaces and experiences with modern design principles and tools.</p>
+                        
+                        <div class="course-meta d-flex align-items-center justify-content-between mb-3">
+                            <div class="instructor-info d-flex align-items-center">
+                                <div class="instructor-avatar bg-warning rounded-circle me-2">
+                                    <i class="fas fa-user text-white"></i>
+                                </div>
+                                <small class="text-muted">Emma Rodriguez</small>
+                            </div>
+                            <div class="course-rating">
+                                <div class="stars text-warning">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <small class="text-muted">(2,150)</small>
+                            </div>
+                        </div>
+                        
+                        <div class="course-footer d-flex align-items-center justify-content-between">
+                            <div class="course-price">
+                                <span class="price-current fw-bold text-primary">$149</span>
+                            </div>
+                            
+                            <a href="{% url 'courses' %}" class="btn btn-outline-primary btn-sm course-cta">
+                                <i class="fas fa-arrow-right me-1"></i>View Course
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row" data-aos="fade-up" data-aos-delay="700">
+            <div class="col-12 text-center">
+                <a href="{% url 'courses' %}" class="btn btn-outline-light btn-xl">
+                    <i class="fas fa-th-large me-2"></i>View All Courses
+                    <span class="btn-shine"></span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section py-5 bg-light">
+    <div class="container">
+        <div class="row text-center mb-5" data-aos="fade-up">
+            <div class="col-12">
+                <div class="section-badge mb-3">
+                    <span class="badge bg-success bg-opacity-10 text-success px-4 py-2 rounded-pill">
+                        <i class="fas fa-heart me-2"></i>Student Success Stories
+                    </span>
+                </div>
+                <h2 class="display-4 fw-black mb-4">
+                    What Our <span class="text-gradient-success">Students</span> Say
+                </h2>
+                <p class="lead text-muted max-width-lg mx-auto">
+                    Real stories from real people who transformed their careers with EduLearn Pro
+                </p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="testimonial-card h-100">
+                    <div class="testimonial-content">
+                        <div class="stars mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "EduLearn Pro completely changed my career trajectory. I went from a complete beginner 
+                            to landing my dream job as a software developer in just 6 months!"
+                        </p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar bg-primary rounded-circle">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div class="author-info">
+                            <h6 class="fw-bold mb-0">Alex Rodriguez</h6>
+                            <small class="text-muted">Software Developer at Google</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="testimonial-card h-100">
+                    <div class="testimonial-content">
+                        <div class="stars mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "The AI-powered learning paths are incredible. The platform knew exactly what I needed 
+                            to learn next. It's like having a personal tutor available 24/7."
+                        </p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar bg-success rounded-circle">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div class="author-info">
+                            <h6 class="fw-bold mb-0">Maria Chen</h6>
+                            <small class="text-muted">Data Scientist at Microsoft</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="testimonial-card h-100">
+                    <div class="testimonial-content">
+                        <div class="stars mb-3">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "Best investment I've ever made. The quality of instructors and content is unmatched. 
+                            I've tried other platforms, but nothing comes close to EduLearn Pro."
+                        </p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar bg-warning rounded-circle">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div class="author-info">
+                            <h6 class="fw-bold mb-0">James Wilson</h6>
+                            <small class="text-muted">UX Designer at Apple</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA Section - GUARANTEED VISIBLE -->
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h2 class="display-5 fw-bold mb-3">Ready to Start Your Learning Journey?</h2>
+                <p class="lead mb-4">Join over 50,000 students who are already learning with EduLearn Pro. Start your transformation today!</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a href="{% url 'register' %}" class="btn btn-warning btn-lg px-5 py-3">
+                    <i class="fas fa-rocket me-2"></i>Get Started Now
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Particles.js -->
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+<!-- AOS Animation Library -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize AOS
+    AOS.init({
+        duration: 1000,
+        easing: 'ease-in-out',
+        once: true,
+        mirror: false,
+        offset: 100
+    });
+
+    // Initialize Particles.js
+    if (document.getElementById('particles-js')) {
+        particlesJS('particles-js', {
+            particles: {
+                number: {
+                    value: 80,
+                    density: {
+                        enable: true,
+                        value_area: 800
+                    }
+                },
+                color: {
+                    value: '#ffffff'
+                },
+                shape: {
+                    type: 'circle',
+                    stroke: {
+                        width: 0,
+                        color: '#000000'
+                    },
+                    polygon: {
+                        nb_sides: 5
+                    }
+                },
+                opacity: {
+                    value: 0.5,
+                    random: false,
+                    anim: {
+                        enable: false,
+                        speed: 1,
+                        opacity_min: 0.1,
+                        sync: false
+                    }
+                },
+                size: {
+                    value: 3,
+                    random: true,
+                    anim: {
+                        enable: false,
+                        speed: 40,
+                        size_min: 0.1,
+                        sync: false
+                    }
+                },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: '#ffffff',
+                    opacity: 0.4,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: 'none',
+                    random: false,
+                    straight: false,
+                    out_mode: 'out',
+                    bounce: false,
+                    attract: {
+                        enable: false,
+                        rotateX: 600,
+                        rotateY: 1200
+                    }
+                }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: {
+                    onhover: {
+                        enable: true,
+                        mode: 'repulse'
+                    },
+                    onclick: {
+                        enable: true,
+                        mode: 'push'
+                    },
+                    resize: true
+                },
+                modes: {
+                    grab: {
+                        distance: 400,
+                        line_linked: {
+                            opacity: 1
+                        }
+                    },
+                    bubble: {
+                        distance: 400,
+                        size: 40,
+                        duration: 2,
+                        opacity: 8,
+                        speed: 3
+                    },
+                    repulse: {
+                        distance: 200,
+                        duration: 0.4
+                    },
+                    push: {
+                        particles_nb: 4
+                    },
+                    remove: {
+                        particles_nb: 2
+                    }
+                }
+            },
+            retina_detect: true
+        });
+    }
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                const headerOffset = 80;
+                const elementPosition = target.offsetTop;
+                const offsetPosition = elementPosition - headerOffset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // Floating animations for hero cards
+    const floatingCards = document.querySelectorAll('.floating-card');
+    floatingCards.forEach((card, index) => {
+        const delay = index * 0.5;
+        setTimeout(() => {
+            card.style.animation = `float 4s ease-in-out infinite ${delay}s`;
+        }, 1000);
+    });
+
+    // Course card hover effects
+    const courseCards = document.querySelectorAll('.course-card-modern');
+    courseCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-10px) scale(1.02)';
+            this.style.boxShadow = '0 25px 50px rgba(0, 0, 0, 0.15)';
+        });
+
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+            this.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.1)';
+        });
+    });
+
+    // Feature card hover effects
+    const featureCards = document.querySelectorAll('.feature-card');
+    featureCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            const icon = this.querySelector('.icon-circle');
+            if (icon) {
+                icon.style.transform = 'scale(1.1)';
+            }
+        });
+
+        card.addEventListener('mouseleave', function() {
+            const icon = this.querySelector('.icon-circle');
+            if (icon) {
+                icon.style.transform = 'scale(1)';
+            }
+        });
+    });
+
+    // Testimonial card hover effects
+    const testimonialCards = document.querySelectorAll('.testimonial-card-modern');
+    testimonialCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px)';
+            this.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.1)';
+        });
+
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+            this.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.1)';
+        });
+    });
+
+    // Statistics counter animation
+    const statNumbers = document.querySelectorAll('.stat-number');
+    const observerOptions = {
+        threshold: 0.5,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const target = entry.target;
+                const text = target.textContent;
+                const number = parseInt(text.replace(/[^\d]/g, ''));
+                if (!isNaN(number)) {
+                    animateCounter(target, 0, number, 2000);
+                }
+                observer.unobserve(target);
+            }
+        });
+    }, observerOptions);
+
+    statNumbers.forEach(stat => {
+        observer.observe(stat);
+    });
+
+    function animateCounter(element, start, end, duration) {
+        const startTime = performance.now();
+        const endTime = startTime + duration;
+
+        function updateCounter(currentTime) {
+            if (currentTime < endTime) {
+                const progress = (currentTime - startTime) / duration;
+                const easeProgress = 1 - Math.pow(1 - progress, 3); // Ease out cubic
+                const currentValue = Math.floor(start + (end - start) * easeProgress);
+                element.textContent = currentValue.toLocaleString() + (element.textContent.includes('K') ? 'K+' : '+');
+                requestAnimationFrame(updateCounter);
+            } else {
+                element.textContent = end.toLocaleString() + (element.textContent.includes('K') ? 'K+' : '+');
+            }
+        }
+
+        requestAnimationFrame(updateCounter);
+    }
+
+    // Button loading states
+    const buttons = document.querySelectorAll('.btn');
+    buttons.forEach(button => {
+        button.addEventListener('click', function() {
+            if (this.href && this.href.includes('#')) {
+                this.classList.add('btn-loading');
+                setTimeout(() => {
+                    this.classList.remove('btn-loading');
+                }, 1000);
+            }
+        });
+    });
+
+    // Scroll indicator animation
+    const scrollIndicator = document.querySelector('.hero-scroll-indicator');
+    if (scrollIndicator) {
+        setInterval(() => {
+            scrollIndicator.style.transform = 'translateX(-50%) translateY(-5px)';
+            setTimeout(() => {
+                scrollIndicator.style.transform = 'translateX(-50%) translateY(0)';
+            }, 1000);
+        }, 2000);
+    }
+
+    // Parallax effect for hero section
+    let lastScrollY = window.scrollY;
+    const heroSection = document.querySelector('.hero-section');
+
+    window.addEventListener('scroll', () => {
+        const currentScrollY = window.scrollY;
+        const scrollDelta = currentScrollY - lastScrollY;
+
+        if (heroSection && currentScrollY < heroSection.offsetHeight) {
+            const translateY = currentScrollY * 0.5;
+            heroSection.style.transform = `translateY(${translateY}px)`;
+        }
+
+        lastScrollY = currentScrollY;
+    });
+
+    // Typing effect for hero title (optional enhancement)
+    const heroTitle = document.querySelector('.hero-title');
+    if (heroTitle && !heroTitle.classList.contains('typed')) {
+        heroTitle.classList.add('typed');
+        const text = heroTitle.textContent;
+        heroTitle.textContent = '';
+        let i = 0;
+
+        const typeWriter = () => {
+            if (i < text.length) {
+                heroTitle.textContent += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 50);
+            }
+        };
+
+        setTimeout(typeWriter, 1000);
+    }
+
+    // Enhanced mobile responsiveness
+    const handleResize = () => {
+        const isMobile = window.innerWidth < 768;
+        const heroSection = document.querySelector('.hero-section');
+
+        if (heroSection) {
+            if (isMobile) {
+                heroSection.style.height = 'auto';
+                heroSection.style.minHeight = '100vh';
+            } else {
+                heroSection.style.height = '85vh';
+                heroSection.style.minHeight = 'auto';
+            }
+        }
+    };
+
+    window.addEventListener('resize', handleResize);
+    handleResize(); // Initial call
+
+    // Accessibility improvements
+    // Add focus trap for modal-like elements
+    const focusableElements = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
+    // Keyboard navigation for cards
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            const focusedElement = document.activeElement;
+            if (focusedElement && focusedElement.classList.contains('course-card-modern')) {
+                e.preventDefault();
+                focusedElement.click();
+            }
+        }
+    });
+
+    // Performance optimization: Lazy load images
+    const images = document.querySelectorAll('img[data-src]');
+    const imageObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const img = entry.target;
+                img.src = img.dataset.src;
+                img.classList.remove('lazy');
+                imageObserver.unobserve(img);
+            }
+        });
+    });
+
+    images.forEach(img => imageObserver.observe(img));
+
+    // Add loading states for async operations
+    const asyncButtons = document.querySelectorAll('[data-async]');
+    asyncButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const originalText = this.textContent;
+            this.textContent = 'Loading...';
+            this.disabled = true;
+
+            // Simulate async operation
+            setTimeout(() => {
+                this.textContent = originalText;
+                this.disabled = false;
+            }, 2000);
+        });
+    });
+
+    console.log('EduLearn Pro homepage initialized successfully!');
+});
+</script>
+{% endblock %}

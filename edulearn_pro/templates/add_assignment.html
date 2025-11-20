@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Add Assignment - {{ course.title }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg">
+                <div class="card-header bg-gradient-warning text-white text-center py-4 rounded-top">
+                    <h3 class="mb-0 fw-bold">
+                        <i class="fas fa-plus-circle me-2"></i>Add New Assignment
+                    </h3>
+                    <p class="mb-0 opacity-75">{{ course.title }}</p>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <!-- Assignment Title -->
+                        <div class="mb-4">
+                            <label for="title" class="form-label fw-bold">
+                                <i class="fas fa-heading me-1"></i>Assignment Title
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="title" name="title" 
+                                   placeholder="Enter assignment title" required>
+                        </div>
+                        
+                        <!-- Assignment Description -->
+                        <div class="mb-4">
+                            <label for="description" class="form-label fw-bold">
+                                <i class="fas fa-align-left me-1"></i>Assignment Description
+                            </label>
+                            <textarea class="form-control" id="description" name="description" rows="6" 
+                                      placeholder="Describe what students need to do for this assignment..." required></textarea>
+                        </div>
+                        
+                        <!-- Assignment Details -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="max_points" class="form-label fw-bold">
+                                    <i class="fas fa-star me-1"></i>Maximum Points
+                                </label>
+                                <input type="number" class="form-control" id="max_points" name="max_points" 
+                                       value="100" min="1" max="1000" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="due_date" class="form-label fw-bold">
+                                    <i class="fas fa-calendar-alt me-1"></i>Due Date
+                                </label>
+                                <input type="datetime-local" class="form-control" id="due_date" name="due_date">
+                                <div class="form-text">Optional: Set a due date for this assignment</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Submission Type -->
+                        <div class="mb-4">
+                            <label for="submission_type" class="form-label fw-bold">
+                                <i class="fas fa-upload me-1"></i>Submission Type
+                            </label>
+                            <select class="form-select" id="submission_type" name="submission_type" required>
+                                <option value="file">File Upload Only</option>
+                                <option value="text">Text Submission Only</option>
+                                <option value="both" selected>Both File and Text</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Assignment File -->
+                        <div class="mb-4">
+                            <label for="assignment_file" class="form-label fw-bold">
+                                <i class="fas fa-file-upload me-1"></i>Assignment File
+                            </label>
+                            <input type="file" class="form-control" id="assignment_file" name="assignment_file" 
+                                   accept=".pdf,.doc,.docx,.txt,.zip,.rar">
+                            <div class="form-text">Optional: Upload a file with assignment instructions</div>
+                        </div>
+                        
+                        <!-- File Description -->
+                        <div class="mb-4">
+                            <label for="file_description" class="form-label fw-bold">
+                                <i class="fas fa-info-circle me-1"></i>File Description
+                            </label>
+                            <textarea class="form-control" id="file_description" name="file_description" rows="2" 
+                                      placeholder="Describe the uploaded file (if any)"></textarea>
+                        </div>
+                        
+                        <!-- Late Submission Settings -->
+                        <div class="mb-4">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="allow_late_submission" name="allow_late_submission" checked>
+                                <label class="form-check-label fw-bold" for="allow_late_submission">
+                                    <i class="fas fa-clock me-1"></i>Allow Late Submissions
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4" id="late_penalty_section">
+                            <label for="late_penalty_percentage" class="form-label fw-bold">
+                                <i class="fas fa-exclamation-triangle me-1"></i>Late Penalty Percentage
+                            </label>
+                            <input type="number" class="form-control" id="late_penalty_percentage" name="late_penalty_percentage" 
+                                   value="10" min="0" max="100" step="0.1">
+                            <div class="form-text">Percentage of points deducted for late submissions</div>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'course_detail' course.id %}" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-arrow-left me-1"></i>Cancel
+                            </a>
+                            <button type="submit" class="btn btn-warning btn-lg">
+                                <i class="fas fa-save me-1"></i>Create Assignment
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Tips Card -->
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-header bg-warning text-white">
+                    <h6 class="mb-0">
+                        <i class="fas fa-lightbulb me-2"></i>Assignment Creation Tips
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <ul class="mb-0">
+                        <li class="mb-2">Use clear, specific titles that describe what students need to do</li>
+                        <li class="mb-2">Provide detailed instructions in the description</li>
+                        <li class="mb-2">Set realistic due dates that give students enough time</li>
+                        <li class="mb-2">Consider allowing late submissions with penalties</li>
+                        <li class="mb-2">Upload supporting files if students need additional resources</li>
+                        <li class="mb-0">Set appropriate point values based on assignment complexity</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+// Show/hide late penalty section based on checkbox
+document.getElementById('allow_late_submission').addEventListener('change', function() {
+    const latePenaltySection = document.getElementById('late_penalty_section');
+    if (this.checked) {
+        latePenaltySection.style.display = 'block';
+    } else {
+        latePenaltySection.style.display = 'none';
+    }
+});
+
+// Initialize the display state
+document.addEventListener('DOMContentLoaded', function() {
+    const checkbox = document.getElementById('allow_late_submission');
+    const latePenaltySection = document.getElementById('late_penalty_section');
+    if (!checkbox.checked) {
+        latePenaltySection.style.display = 'none';
+    }
+});
+</script>
+{% endblock %}
+{% endblock %}

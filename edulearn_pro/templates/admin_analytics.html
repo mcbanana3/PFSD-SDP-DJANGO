@@ -1,0 +1,338 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Analytics - Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="fw-bold mb-1">
+                        <i class="fas fa-chart-bar me-2 text-primary"></i>Platform Analytics
+                    </h2>
+                    <p class="text-muted mb-0">Comprehensive insights into platform performance</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="{% url 'dashboard' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-arrow-left me-1"></i>Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Key Metrics -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm text-center">
+                <div class="card-body">
+                    <div class="stat-icon bg-primary text-white rounded-circle mx-auto mb-3">
+                        <i class="fas fa-users fa-lg"></i>
+                    </div>
+                    <h3 class="stat-number text-primary mb-1">{{ total_users }}</h3>
+                    <p class="text-muted mb-0">Total Users</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm text-center">
+                <div class="card-body">
+                    <div class="stat-icon bg-success text-white rounded-circle mx-auto mb-3">
+                        <i class="fas fa-graduation-cap fa-lg"></i>
+                    </div>
+                    <h3 class="stat-number text-success mb-1">{{ total_courses }}</h3>
+                    <p class="text-muted mb-0">Total Courses</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm text-center">
+                <div class="card-body">
+                    <div class="stat-icon bg-warning text-white rounded-circle mx-auto mb-3">
+                        <i class="fas fa-tasks fa-lg"></i>
+                    </div>
+                    <h3 class="stat-number text-warning mb-1">{{ total_assignments }}</h3>
+                    <p class="text-muted mb-0">Total Assignments</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm text-center">
+                <div class="card-body">
+                    <div class="stat-icon bg-info text-white rounded-circle mx-auto mb-3">
+                        <i class="fas fa-user-graduate fa-lg"></i>
+                    </div>
+                    <h3 class="stat-number text-info mb-1">{{ total_enrollments }}</h3>
+                    <p class="text-muted mb-0">Total Enrollments</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- User Growth Chart -->
+        <div class="col-lg-6 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-chart-line me-2 text-success"></i>User Growth
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container" style="height: 300px;">
+                        <canvas id="userGrowthChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Course Statistics -->
+        <div class="col-lg-6 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-chart-pie me-2 text-warning"></i>Course Distribution
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container" style="height: 300px;">
+                        <canvas id="courseDistributionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enrollment Trends -->
+        <div class="col-lg-8 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-chart-area me-2 text-info"></i>Enrollment Trends
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container" style="height: 300px;">
+                        <canvas id="enrollmentTrendsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Platform Health -->
+        <div class="col-lg-4 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-heartbeat me-2 text-danger"></i>Platform Health
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="health-metrics">
+                        <div class="metric-item d-flex justify-content-between align-items-center mb-3">
+                            <span class="fw-bold">Server Uptime</span>
+                            <span class="badge bg-success">99.9%</span>
+                        </div>
+                        <div class="metric-item d-flex justify-content-between align-items-center mb-3">
+                            <span class="fw-bold">Database Performance</span>
+                            <span class="badge bg-success">Excellent</span>
+                        </div>
+                        <div class="metric-item d-flex justify-content-between align-items-center mb-3">
+                            <span class="fw-bold">Response Time</span>
+                            <span class="badge bg-success">< 200ms</span>
+                        </div>
+                        <div class="metric-item d-flex justify-content-between align-items-center mb-3">
+                            <span class="fw-bold">Error Rate</span>
+                            <span class="badge bg-success">0.01%</span>
+                        </div>
+                        <div class="metric-item d-flex justify-content-between align-items-center mb-3">
+                            <span class="fw-bold">Storage Usage</span>
+                            <span class="badge bg-warning">75%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="col-lg-6 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-history me-2 text-primary"></i>Recent Activity
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="activity-timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-icon bg-primary text-white rounded-circle">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h6 class="fw-bold mb-1">New User Registration</h6>
+                                <p class="text-muted small mb-1">john_doe joined as a student</p>
+                                <small class="text-muted">2 hours ago</small>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-icon bg-success text-white rounded-circle">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h6 class="fw-bold mb-1">Course Published</h6>
+                                <p class="text-muted small mb-1">Advanced Python Programming</p>
+                                <small class="text-muted">5 hours ago</small>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-icon bg-warning text-white rounded-circle">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h6 class="fw-bold mb-1">Assignment Submitted</h6>
+                                <p class="text-muted small mb-1">Web Development - Assignment 3</p>
+                                <small class="text-muted">1 day ago</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Performing Courses -->
+        <div class="col-lg-6 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-trophy me-2 text-warning"></i>Top Performing Courses
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="top-courses">
+                        <div class="course-item d-flex align-items-center p-3 border rounded mb-2">
+                            <div class="course-rank me-3">
+                                <span class="badge bg-warning text-dark">1</span>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="fw-bold mb-1">Python Programming</h6>
+                                <small class="text-muted">125 enrollments</small>
+                            </div>
+                            <div class="course-rating">
+                                <span class="text-warning">4.9</span>
+                            </div>
+                        </div>
+                        <div class="course-item d-flex align-items-center p-3 border rounded mb-2">
+                            <div class="course-rank me-3">
+                                <span class="badge bg-secondary">2</span>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="fw-bold mb-1">Web Development</h6>
+                                <small class="text-muted">98 enrollments</small>
+                            </div>
+                            <div class="course-rating">
+                                <span class="text-warning">4.8</span>
+                            </div>
+                        </div>
+                        <div class="course-item d-flex align-items-center p-3 border rounded mb-2">
+                            <div class="course-rank me-3">
+                                <span class="badge bg-warning text-dark">3</span>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="fw-bold mb-1">Data Science</h6>
+                                <small class="text-muted">87 enrollments</small>
+                            </div>
+                            <div class="course-rating">
+                                <span class="text-warning">4.7</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// User Growth Chart
+const userGrowthCtx = document.getElementById('userGrowthChart').getContext('2d');
+new Chart(userGrowthCtx, {
+    type: 'line',
+    data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [{
+            label: 'New Users',
+            data: [12, 19, 3, 5, 2, 3],
+            borderColor: 'rgb(75, 192, 192)',
+            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+            tension: 0.1
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false
+            }
+        }
+    }
+});
+
+// Course Distribution Chart
+const courseDistributionCtx = document.getElementById('courseDistributionChart').getContext('2d');
+new Chart(courseDistributionCtx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Programming', 'Design', 'Business', 'Marketing'],
+        datasets: [{
+            data: [40, 25, 20, 15],
+            backgroundColor: [
+                'rgb(255, 99, 132)',
+                'rgb(54, 162, 235)',
+                'rgb(255, 205, 86)',
+                'rgb(75, 192, 192)'
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    }
+});
+
+// Enrollment Trends Chart
+const enrollmentTrendsCtx = document.getElementById('enrollmentTrendsChart').getContext('2d');
+new Chart(enrollmentTrendsCtx, {
+    type: 'bar',
+    data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [{
+            label: 'Enrollments',
+            data: [65, 59, 80, 81, 56, 55],
+            backgroundColor: 'rgba(54, 162, 235, 0.6)',
+            borderColor: 'rgba(54, 162, 235, 1)',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false
+            }
+        }
+    }
+});
+</script>
+{% endblock %}
+{% endblock %}

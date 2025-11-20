@@ -1,0 +1,287 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Settings - Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="fw-bold mb-1">
+                        <i class="fas fa-cog me-2 text-primary"></i>System Settings
+                    </h2>
+                    <p class="text-muted mb-0">Configure platform settings and preferences</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="{% url 'dashboard' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-arrow-left me-1"></i>Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- General Settings -->
+        <div class="col-lg-6 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-globe me-2 text-primary"></i>General Settings
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="site_name" class="form-label fw-bold">Site Name</label>
+                            <input type="text" class="form-control" id="site_name" name="site_name" 
+                                   value="EduLearn Pro" placeholder="Enter site name">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="site_description" class="form-label fw-bold">Site Description</label>
+                            <textarea class="form-control" id="site_description" name="site_description" 
+                                      rows="3" placeholder="Enter site description">Interactive E-Learning Platform</textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="admin_email" class="form-label fw-bold">Admin Email</label>
+                            <input type="email" class="form-control" id="admin_email" name="admin_email" 
+                                   value="admin@edulearn.com" placeholder="Enter admin email">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="timezone" class="form-label fw-bold">Default Timezone</label>
+                            <select class="form-select" id="timezone" name="timezone">
+                                <option value="UTC" selected>UTC</option>
+                                <option value="America/New_York">Eastern Time</option>
+                                <option value="America/Chicago">Central Time</option>
+                                <option value="America/Denver">Mountain Time</option>
+                                <option value="America/Los_Angeles">Pacific Time</option>
+                            </select>
+                        </div>
+                        
+                        <div class="d-flex justify-content-end">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-1"></i>Save Settings
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Email Settings -->
+        <div class="col-lg-6 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-envelope me-2 text-success"></i>Email Settings
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="smtp_host" class="form-label fw-bold">SMTP Host</label>
+                            <input type="text" class="form-control" id="smtp_host" name="smtp_host" 
+                                   placeholder="smtp.gmail.com">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="smtp_port" class="form-label fw-bold">SMTP Port</label>
+                            <input type="number" class="form-control" id="smtp_port" name="smtp_port" 
+                                   value="587" placeholder="587">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="smtp_username" class="form-label fw-bold">SMTP Username</label>
+                            <input type="email" class="form-control" id="smtp_username" name="smtp_username" 
+                                   placeholder="your-email@gmail.com">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="smtp_password" class="form-label fw-bold">SMTP Password</label>
+                            <input type="password" class="form-control" id="smtp_password" name="smtp_password" 
+                                   placeholder="Enter SMTP password">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="email_enabled" name="email_enabled">
+                                <label class="form-check-label fw-bold" for="email_enabled">
+                                    Enable Email Notifications
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-end">
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-save me-1"></i>Save Email Settings
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Security Settings -->
+        <div class="col-lg-6 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-shield-alt me-2 text-warning"></i>Security Settings
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="session_timeout" class="form-label fw-bold">Session Timeout (minutes)</label>
+                            <input type="number" class="form-control" id="session_timeout" name="session_timeout" 
+                                   value="30" min="5" max="1440">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="max_login_attempts" class="form-label fw-bold">Max Login Attempts</label>
+                            <input type="number" class="form-control" id="max_login_attempts" name="max_login_attempts" 
+                                   value="5" min="3" max="10">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="password_min_length" class="form-label fw-bold">Minimum Password Length</label>
+                            <input type="number" class="form-control" id="password_min_length" name="password_min_length" 
+                                   value="8" min="6" max="20">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="require_strong_password" name="require_strong_password" checked>
+                                <label class="form-check-label fw-bold" for="require_strong_password">
+                                    Require Strong Passwords
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="enable_2fa" name="enable_2fa">
+                                <label class="form-check-label fw-bold" for="enable_2fa">
+                                    Enable Two-Factor Authentication
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-end">
+                            <button type="submit" class="btn btn-warning">
+                                <i class="fas fa-save me-1"></i>Save Security Settings
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- File Upload Settings -->
+        <div class="col-lg-6 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-upload me-2 text-info"></i>File Upload Settings
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="max_file_size" class="form-label fw-bold">Max File Size (MB)</label>
+                            <input type="number" class="form-control" id="max_file_size" name="max_file_size" 
+                                   value="5" min="1" max="100">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="allowed_extensions" class="form-label fw-bold">Allowed File Extensions</label>
+                            <input type="text" class="form-control" id="allowed_extensions" name="allowed_extensions" 
+                                   value="pdf,doc,docx,txt,jpg,jpeg,png,gif,zip,rar" 
+                                   placeholder="pdf,doc,docx,txt,jpg,jpeg,png,gif">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="scan_uploads" name="scan_uploads" checked>
+                                <label class="form-check-label fw-bold" for="scan_uploads">
+                                    Scan Uploads for Viruses
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="compress_images" name="compress_images" checked>
+                                <label class="form-check-label fw-bold" for="compress_images">
+                                    Auto-compress Images
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-end">
+                            <button type="submit" class="btn btn-info">
+                                <i class="fas fa-save me-1"></i>Save Upload Settings
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Maintenance -->
+        <div class="col-12 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-tools me-2 text-danger"></i>System Maintenance
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="maintenance-action text-center p-3 border rounded">
+                                <i class="fas fa-database fa-2x text-primary mb-3"></i>
+                                <h6 class="fw-bold mb-2">Database Backup</h6>
+                                <p class="text-muted small mb-3">Create a backup of the database</p>
+                                <button class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-download me-1"></i>Backup Now
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="maintenance-action text-center p-3 border rounded">
+                                <i class="fas fa-broom fa-2x text-warning mb-3"></i>
+                                <h6 class="fw-bold mb-2">Clear Cache</h6>
+                                <p class="text-muted small mb-3">Clear all cached data</p>
+                                <button class="btn btn-outline-warning btn-sm">
+                                    <i class="fas fa-trash me-1"></i>Clear Cache
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="maintenance-action text-center p-3 border rounded">
+                                <i class="fas fa-chart-line fa-2x text-success mb-3"></i>
+                                <h6 class="fw-bold mb-2">System Health</h6>
+                                <p class="text-muted small mb-3">Check system performance</p>
+                                <button class="btn btn-outline-success btn-sm">
+                                    <i class="fas fa-heartbeat me-1"></i>Check Health
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+/* Critical Section Visibility Fix */
+.hero-section {
+    height: 85vh !important;
+    min-height: 85vh !important;
+    max-height: 85vh !important;
+}
+
+/* Ensure all sections are visible */
+section:not(.hero-section) {
+    display: block !important;
+    visibility: visible !important;
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+/* Features section specific fix */
+#features {
+    background: #f8f9fa !important;
+    margin-top: 0 !important;
+    padding: 4rem 0 !important;
+}
+
+/* Courses section fix */
+.courses-showcase {
+    background: #1a1a1a !important;
+    padding: 4rem 0 !important;
+}
+
+/* Force scroll behavior */
+html {
+    scroll-behavior: smooth !important;
+    overflow-x: hidden;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* Debug mode - remove after testing */
+.hero-section::after {
+    content: "Hero Section";
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(255,255,255,0.2);
+    padding: 5px 10px;
+    border-radius: 5px;
+    color: white;
+    font-size: 12px;
+    z-index: 1000;
+}
+
+#features::after {
+    content: "Features Section";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(0,0,0,0.2);
+    padding: 5px 10px;
+    border-radius: 5px;
+    color: white;
+    font-size: 12px;
+    z-index: 1000;
+}

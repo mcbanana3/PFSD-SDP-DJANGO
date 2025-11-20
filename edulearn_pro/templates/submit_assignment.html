@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Submit Assignment - {{ assignment.title }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Assignment Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'index' %}">Home</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'course_detail' assignment.course.id %}">{{ assignment.course.title }}</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'assignment_detail' assignment.id %}">{{ assignment.title }}</a></li>
+                    <li class="breadcrumb-item active">Submit</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Assignment Details -->
+        <div class="col-lg-4 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-info-circle me-2 text-primary"></i>Assignment Details
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="assignment-info">
+                        <h6 class="fw-bold mb-2">{{ assignment.title }}</h6>
+                        <p class="text-muted small mb-3">{{ assignment.description|truncatewords:20 }}</p>
+                        
+                        <div class="assignment-meta">
+                            <div class="meta-item d-flex justify-content-between mb-2">
+                                <span class="fw-bold">Course:</span>
+                                <span>{{ assignment.course.title }}</span>
+                            </div>
+                            <div class="meta-item d-flex justify-content-between mb-2">
+                                <span class="fw-bold">Points:</span>
+                                <span>{{ assignment.max_points }}</span>
+                            </div>
+                            {% if assignment.due_date %}
+                            <div class="meta-item d-flex justify-content-between mb-2">
+                                <span class="fw-bold">Due Date:</span>
+                                <span class="{% if assignment.due_date < current_time %}text-danger{% else %}text-success{% endif %}">
+                                    {{ assignment.due_date|date:"M d, Y H:i" }}
+                                </span>
+                            </div>
+                            {% endif %}
+                            <div class="meta-item d-flex justify-content-between mb-2">
+                                <span class="fw-bold">Type:</span>
+                                <span>{{ assignment.submission_type|title }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {% if assignment.assignment_file %}
+                    <div class="assignment-file mt-3">
+                        <h6 class="fw-bold mb-2">Assignment File</h6>
+                        <div class="file-download d-flex align-items-center p-2 border rounded">
+                            <i class="fas fa-file-download text-primary me-2"></i>
+                            <span class="flex-grow-1">{{ assignment.assignment_file_name|default:"Assignment File" }}</span>
+                            <a href="{{ assignment.assignment_file.url }}" class="btn btn-outline-primary btn-sm" download>
+                                <i class="fas fa-download"></i>
+                            </a>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Submission Guidelines -->
+            <div class="card border-0 shadow-sm mt-3">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-lightbulb me-2 text-warning"></i>Submission Guidelines
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <ul class="mb-0 small">
+                        <li class="mb-2">Read the assignment description carefully</li>
+                        <li class="mb-2">Follow all instructions provided</li>
+                        <li class="mb-2">Ensure your submission meets the requirements</li>
+                        <li class="mb-2">Check file formats if uploading files</li>
+                        <li class="mb-0">Submit before the due date to avoid penalties</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Submission Form -->
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-upload me-2 text-success"></i>Submit Assignment
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if user_submission %}
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-1"></i>
+                            You have already submitted this assignment. You can update your submission below.
+                        </div>
+                    {% endif %}
+                    
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        {% if assignment.submission_type in 'text,both' %}
+                        <div class="mb-4">
+                            <label for="content" class="form-label fw-bold">
+                                <i class="fas fa-align-left me-1"></i>Your Answer
+                            </label>
+                            <textarea class="form-control" id="content" name="content" rows="10" 
+                                      placeholder="Write your answer here..." required>{{ user_submission.content|default:'' }}</textarea>
+                            <div class="form-text">Provide a detailed answer to the assignment question</div>
+                        </div>
+                        {% endif %}
+                        
+                        {% if assignment.submission_type in 'file,both' %}
+                        <div class="mb-4">
+                            <label for="file" class="form-label fw-bold">
+                                <i class="fas fa-file-upload me-1"></i>Upload File
+                            </label>
+                            <input type="file" class="form-control" id="file" name="file" 
+                                   accept=".pdf,.doc,.docx,.txt,.zip,.rar">
+                            {% if user_submission.file_name %}
+                            <div class="form-text">Current file: {{ user_submission.file_name }}</div>
+                            {% endif %}
+                            <div class="form-text">Supported formats: PDF, DOC, DOCX, TXT, ZIP, RAR</div>
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Submission Notes -->
+                        <div class="mb-4">
+                            <label for="notes" class="form-label fw-bold">
+                                <i class="fas fa-sticky-note me-1"></i>Additional Notes
+                            </label>
+                            <textarea class="form-control" id="notes" name="notes" rows="3" 
+                                      placeholder="Any additional notes or comments for the instructor..."></textarea>
+                        </div>
+                        
+                        <!-- Submission Confirmation -->
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="confirm_submission" required>
+                                <label class="form-check-label fw-bold" for="confirm_submission">
+                                    I confirm that this submission is my own work and meets the assignment requirements
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'assignment_detail' assignment.id %}" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-arrow-left me-1"></i>Back to Assignment
+                            </a>
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-paper-plane me-1"></i>
+                                {% if user_submission %}Update Submission{% else %}Submit Assignment{% endif %}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Previous Submission -->
+            {% if user_submission %}
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-history me-2 text-info"></i>Previous Submission
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="submission-history">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="fw-bold">Submitted:</span>
+                            <span>{{ user_submission.submitted_at|date:"M d, Y H:i" }}</span>
+                        </div>
+                        
+                        {% if user_submission.content %}
+                        <div class="submission-content mb-3">
+                            <h6 class="fw-bold">Answer:</h6>
+                            <div class="content-preview bg-light p-3 rounded">
+                                {{ user_submission.content|truncatewords:50 }}
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        {% if user_submission.file_name %}
+                        <div class="submission-file mb-3">
+                            <h6 class="fw-bold">File:</h6>
+                            <div class="file-attachment d-flex align-items-center p-2 border rounded">
+                                <i class="fas fa-file-alt text-primary me-2"></i>
+                                <span class="flex-grow-1">{{ user_submission.file_name }}</span>
+                                <a href="{{ user_submission.file_path.url }}" class="btn btn-outline-primary btn-sm" download>
+                                    <i class="fas fa-download me-1"></i>Download
+                                </a>
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        {% if user_submission.grade %}
+                        <div class="submission-grade">
+                            <h6 class="fw-bold">Grade:</h6>
+                            <div class="grade-display">
+                                <span class="badge bg-success fs-6">{{ user_submission.grade }}/{{ assignment.max_points }}</span>
+                                {% if user_submission.feedback %}
+                                <div class="feedback mt-2">
+                                    <strong>Feedback:</strong>
+                                    <p class="text-muted">{{ user_submission.feedback }}</p>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

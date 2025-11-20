@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Payment Successful - EduLearn Pro{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Success Card -->
+            <div class="card border-0 shadow-lg text-center">
+                <div class="card-header bg-gradient-success text-white py-4">
+                    <div class="success-icon mb-3">
+                        <i class="fas fa-check-circle fa-4x"></i>
+                    </div>
+                    <h2 class="mb-0 fw-bold">Payment Successful!</h2>
+                    <p class="mb-0 opacity-75">Your course has been purchased successfully</p>
+                </div>
+                <div class="card-body p-5">
+                    <!-- Course Information -->
+                    <div class="course-info mb-4">
+                        <div class="course-image mb-3">
+                            {% if course.thumbnail_url %}
+                                <img src="{{ course.thumbnail_url }}" alt="{{ course.title }}" 
+                                     class="rounded" style="width: 200px; height: 120px; object-fit: cover;">
+                            {% else %}
+                                <div class="bg-gradient-primary rounded d-flex align-items-center justify-content-center mx-auto" 
+                                     style="width: 200px; height: 120px;">
+                                    <i class="fas fa-graduation-cap fa-3x text-white"></i>
+                                </div>
+                            {% endif %}
+                        </div>
+                        <h4 class="fw-bold mb-2">{{ course.title }}</h4>
+                        <p class="text-muted mb-3">{{ course.description|truncatewords:20 }}</p>
+                        
+                        <div class="course-details d-flex justify-content-center gap-4 mb-4">
+                            <div class="detail-item">
+                                <i class="fas fa-play-circle text-primary me-1"></i>
+                                <span>{{ course.lessons.count }} lessons</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-clock text-info me-1"></i>
+                                <span>{{ course.estimated_duration|default:"8 hours" }}</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-signal text-success me-1"></i>
+                                <span>{{ course.difficulty_level }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Purchase Details -->
+                    <div class="purchase-details bg-light p-4 rounded mb-4">
+                        <h6 class="fw-bold mb-3">Purchase Details</h6>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Course Price:</span>
+                                    <span class="fw-bold">${{ course.price|floatformat:2 }}</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Payment Status:</span>
+                                    <span class="badge bg-success">{{ purchase.payment_status|title }}</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Purchase Date:</span>
+                                    <span>{{ purchase.purchase_date|date:"M d, Y" }}</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Transaction ID:</span>
+                                    <span class="text-muted small">#{{ purchase.id|stringformat:"06d" }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Next Steps -->
+                    <div class="next-steps mb-4">
+                        <h6 class="fw-bold mb-3">What's Next?</h6>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="step-item text-center p-3 border rounded">
+                                    <i class="fas fa-play-circle fa-2x text-primary mb-2"></i>
+                                    <h6 class="fw-bold">Start Learning</h6>
+                                    <p class="small text-muted mb-0">Begin your course journey</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="step-item text-center p-3 border rounded">
+                                    <i class="fas fa-tasks fa-2x text-warning mb-2"></i>
+                                    <h6 class="fw-bold">Complete Assignments</h6>
+                                    <p class="small text-muted mb-0">Submit your work on time</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="step-item text-center p-3 border rounded">
+                                    <i class="fas fa-certificate fa-2x text-success mb-2"></i>
+                                    <h6 class="fw-bold">Get Certified</h6>
+                                    <p class="small text-muted mb-0">Earn your completion certificate</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="{% url 'course_detail' course.id %}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-play me-1"></i>Start Course
+                        </a>
+                        <a href="{% url 'dashboard' %}" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-tachometer-alt me-1"></i>Go to Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional Information -->
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="fas fa-download fa-2x text-info mb-3"></i>
+                            <h6 class="fw-bold">Download Receipt</h6>
+                            <p class="text-muted small mb-3">Get a copy of your purchase receipt</p>
+                            <button class="btn btn-outline-info btn-sm">
+                                <i class="fas fa-download me-1"></i>Download PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="fas fa-share-alt fa-2x text-success mb-3"></i>
+                            <h6 class="fw-bold">Share Your Progress</h6>
+                            <p class="text-muted small mb-3">Let others know about your learning journey</p>
+                            <button class="btn btn-outline-success btn-sm">
+                                <i class="fas fa-share me-1"></i>Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+// Auto-redirect to course after 10 seconds (optional)
+setTimeout(function() {
+    if (confirm('Would you like to start the course now?')) {
+        window.location.href = "{% url 'course_detail' course.id %}";
+    }
+}, 10000);
+</script>
+{% endblock %}
+{% endblock %}

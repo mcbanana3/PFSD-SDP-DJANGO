@@ -1,0 +1,286 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ lesson.title }} - EduLearn Pro{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Lesson Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'index' %}">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{% url 'course_detail' course.id %}">{{ course.title }}</a></li>
+                        <li class="breadcrumb-item active">{{ lesson.title }}</li>
+                    </ol>
+                </nav>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Main Content -->
+        <div class="col-lg-8">
+            <!-- Video Player -->
+            {% if lesson.video_url %}
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-0">
+                    <div class="video-player-container">
+                        <div class="video-wrapper" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: #000;">
+                            <iframe id="lessonVideo" 
+                                    src="" 
+                                    frameborder="0" 
+                                    allowfullscreen
+                                    allow="autoplay; encrypted-media"
+                                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: none; z-index: 10;">
+                            </iframe>
+                            <div id="youtubePlaceholder" class="youtube-placeholder d-flex align-items-center justify-content-center" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 5;">
+                                {% if lesson.video_url %}
+                                    {% with video_id="" %}
+                                        {% if 'youtube.com/watch' in lesson.video_url %}
+                                            {% with video_id=lesson.video_url|slice:"30:41" %}
+                                            {% endwith %}
+                                        {% elif 'youtu.be/' in lesson.video_url %}
+                                            {% with video_id=lesson.video_url|slice:"17:28" %}
+                                            {% endwith %}
+                                        {% endif %}
+                                        
+                                        {% if video_id %}
+                                            <!-- YouTube Thumbnail -->
+                                            <div class="youtube-thumbnail position-relative" style="width: 100%; height: 100%;">
+                                                <img src="https://img.youtube.com/vi/{{ video_id }}/maxresdefault.jpg" 
+                                                     alt="{{ lesson.title }}" 
+                                                     style="width: 100%; height: 100%; object-fit: cover;">
+                                                
+                                                <!-- Play Button Overlay -->
+                                                <div class="play-button-overlay position-absolute top-50 start-50 translate-middle">
+                                                    <button class="btn btn-light btn-lg rounded-circle shadow-lg" onclick="loadYouTubeVideo()" id="loadVideoBtn" style="width: 80px; height: 80px;">
+                                                        <i class="fas fa-play fa-2x text-primary"></i>
+                                                    </button>
+                                                </div>
+                                                
+                                                <!-- Video Title Overlay -->
+                                                <div class="video-title-overlay position-absolute bottom-0 start-0 w-100 p-3" style="background: linear-gradient(transparent, rgba(0,0,0,0.8));">
+                                                    <h6 class="text-white mb-1">{{ lesson.title }}</h6>
+                                                    <small class="text-white-50">Click to play video</small>
+                                                </div>
+                                            </div>
+                                        {% else %}
+                                            <!-- Fallback for non-YouTube videos -->
+                                            <div class="text-center text-white">
+                                                <button class="btn btn-light btn-lg rounded-circle mb-3" onclick="loadYouTubeVideo()" id="loadVideoBtn">
+                                                    <i class="fas fa-play"></i>
+                                                </button>
+                                                <h5>Click to Load Video</h5>
+                                                <p class="mb-0">{{ lesson.title }}</p>
+                                            </div>
+                                        {% endif %}
+                                    {% endwith %}
+                                {% else %}
+                                    <div class="text-center text-white">
+                                        <i class="fas fa-video fa-3x mb-3 opacity-50"></i>
+                                        <h5>No Video Available</h5>
+                                        <p class="mb-0">This lesson doesn't have a video</p>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        No video available for this lesson.
+                    </div>
+                    </div>
+                </div>
+                {% endif %}
+                
+            <!-- Lesson Content -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-file-alt me-2 text-primary"></i>Lesson Content
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="lesson-content">
+                        {{ lesson.content|linebreaks }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lesson Resources -->
+            {% if lesson.resources %}
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-download me-2 text-success"></i>Resources
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="resources-list">
+                        <div class="resource-item d-flex align-items-center p-3 border rounded mb-2">
+                            <div class="resource-icon me-3">
+                                <i class="fas fa-file-pdf fa-2x text-danger"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1">Lesson Notes</h6>
+                                <small class="text-muted">PDF Document</small>
+                            </div>
+                            <div class="resource-actions">
+                                <a href="#" class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-download me-1"></i>Download
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Course Progress -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-chart-line me-2 text-success"></i>Course Progress
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="progress mb-3" style="height: 10px;">
+                        <div class="progress-bar bg-success" role="progressbar" style="width: 25%">
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="fw-bold">25% Complete</span>
+                        <span class="text-muted">3 of 12 lessons</span>
+                    </div>
+                    <div class="course-stats">
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <div class="stat-item">
+                                    <h6 class="text-primary mb-1">3</h6>
+                                    <small class="text-muted">Completed</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-item">
+                                    <h6 class="text-warning mb-1">9</h6>
+                                    <small class="text-muted">Remaining</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-item">
+                                    <h6 class="text-info mb-1">2h</h6>
+                                    <small class="text-muted">Watched</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course Lessons -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="fas fa-list me-2 text-primary"></i>Course Lessons
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="lessons-list">
+                        {% for course_lesson in course.lessons.all %}
+                        <div class="lesson-item d-flex align-items-center p-3 border-bottom {% if course_lesson.id == lesson.id %}bg-light{% endif %}">
+                            <div class="lesson-icon me-3">
+                                {% if course_lesson.id == lesson.id %}
+                                    <i class="fas fa-play-circle fa-lg text-primary"></i>
+                                {% elif course_lesson.is_preview %}
+                                    <i class="fas fa-unlock fa-lg text-success"></i>
+                                {% else %}
+                                    <i class="fas fa-lock fa-lg text-muted"></i>
+                                {% endif %}
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1 {% if course_lesson.id == lesson.id %}fw-bold{% endif %}">{{ course_lesson.title }}</h6>
+                                {% if course_lesson.duration %}
+                                    <small class="text-muted">
+                                        <i class="fas fa-clock me-1"></i>{{ course_lesson.duration }}
+                                    </small>
+                                {% endif %}
+                            </div>
+                            <div class="lesson-status">
+                                {% if course_lesson.id == lesson.id %}
+                                    <span class="badge bg-primary">Current</span>
+                                {% elif course_lesson.is_preview %}
+                                    <span class="badge bg-success">Free</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Locked</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'course_detail' course.id %}" class="btn btn-outline-primary">
+                            <i class="fas fa-arrow-left me-1"></i>Back to Course
+                        </a>
+                        <a href="#" class="btn btn-primary">
+                            <i class="fas fa-arrow-right me-1"></i>Next Lesson
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+function loadYouTubeVideo() {
+    const videoUrl = "{{ lesson.video_url }}";
+    let embedUrl = videoUrl;
+    
+    // Convert YouTube URL to embed format
+    if (videoUrl.includes('youtube.com/watch')) {
+        const videoId = videoUrl.split('v=')[1].split('&')[0];
+        embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+    } else if (videoUrl.includes('youtu.be/')) {
+        const videoId = videoUrl.split('youtu.be/')[1].split('?')[0];
+        embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+    }
+    
+    const iframe = document.getElementById('lessonVideo');
+    const placeholder = document.getElementById('youtubePlaceholder');
+    
+    iframe.src = embedUrl;
+    iframe.style.display = 'block';
+    placeholder.style.display = 'none';
+}
+
+// Track video progress
+let videoProgress = 0;
+const progressInterval = setInterval(() => {
+    const iframe = document.getElementById('lessonVideo');
+    if (iframe && iframe.src) {
+        // This would typically track video progress
+        videoProgress += 1;
+        if (videoProgress >= 100) {
+            clearInterval(progressInterval);
+        }
+    }
+}, 1000);
+</script>
+{% endblock %}
+{% endblock %}
